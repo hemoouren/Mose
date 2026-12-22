@@ -1,0 +1,25 @@
+{
+  "title": "File Fan",
+  "zh": "文件扇面",
+  "group": "卡片与媒体",
+  "origin": "BeUI",
+  "icon": "Files",
+  "desc": "一叠摄影样张，拖动选片并查看对应文件。",
+  "hint": "拖动或点选封面，点箭头收拢或展开。",
+  "prompt": "编写独立的原生 Web Component <motion-file-fan>，使用开放 Shadow DOM，最大宽度 378px。白底文件卡，三张不同的摄影封面带细白边与纸张接触阴影。以底部 85% 为轴展开，左右各旋转 15°。选中上浮，悬停轻提。横向拖动可拨动整叠相纸，抬手根据速度与距离选择，轻微回弹。下方显示文件名、大小和收合箭头。 使用 Inter Tight，保留系统字体回退。支持触屏、鼠标、键盘和窄屏，减少动态偏好下跳过位移动画。支持动态属性 selected，默认值 1。交互时派发可冒泡、可穿过 Shadow DOM 的 file-select 事件，detail.name 和 detail.index 是文件名和序号。字间距统一为 0。",
+  "props": [
+    [
+      "selected",
+      "number",
+      "1",
+      "初始文档索引 0 至 2"
+    ]
+  ],
+  "events": [
+    [
+      "file-select",
+      "detail.name 和 detail.index 是文件名和序号"
+    ]
+  ],
+  "example": "<motion-file-fan selected=\"1\"></motion-file-fan>"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Print Raster",
+  "zh": "网点印刷",
+  "desc": "模拟双色网点印刷，调节印刷精度与油墨。",
+  "hint": "调整点距并切换墨色。",
+  "prompt": "双色丝网印刷试样，通过 Canvas 在固定栅格上采样一组叠加正弦波，振幅决定网点半径。纸张暖米色，提供蓝红黑三色印刷和纤细的密度滑条。模拟双色网点印刷，调节印刷精度与油墨。调整点距并切换墨色。以原生 JavaScript 创建独立的 <motion-print-raster> 自定义元素，开放 Shadow DOM 封装样式，无第三方依赖，默认宽 382px 并响应窄容器。支持指针、触摸和键盘操作，尊重 prefers-reduced-motion。可配置属性为 pitch（number，默认 13，点距 5–28），运行时属性更新后重绘。派发可冒泡、可穿过 Shadow DOM 的 raster-change 自定义事件，detail 为 { pitch, ink }，ink 是十六进制颜色。 常规标签 450 字重，辅助文字色约 68% 不透明度。面板仅用极浅描边分层，交互状态变化在 180–320ms 内缓出。",
+  "props": [
+    [
+      "pitch",
+      "number",
+      "13",
+      "点距 5–28"
+    ]
+  ],
+  "events": [
+    [
+      "raster-change",
+      "detail 为 { pitch, ink }，ink 是十六进制颜色"
+    ]
+  ],
+  "example": "<motion-print-raster pitch=\"13\"></motion-print-raster>",
+  "group": "视觉背景",
+  "origin": "Uberdesigner",
+  "icon": "Grid3x3"
+}

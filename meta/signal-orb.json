@@ -1,0 +1,25 @@
+{
+  "title": "Signal Orb",
+  "zh": "声纹光球",
+  "group": "动效与交互",
+  "origin": "Skecher UI",
+  "icon": "AudioLines",
+  "desc": "半透明声波环绕光球，逐档切换节拍强度。",
+  "hint": "点击光球或按空格，从静止切到三个强度档位",
+  "prompt": "开发独立的原生 Web Component <motion-signal-orb>，使用 Shadow DOM 隔离样式。透明底声纹模式展示器。叠加三个偏心的径向渐变、玻璃内高光和倾斜环线，采用银白、薄荷青和深松绿色，频谱和文字随档位柔和切换。点击改变转速和峰值，静止时停止 CSS 动画，按钮下方展示同步跳动的频谱。仅模拟声波，无需录音权限。半透明声波环绕光球，逐档切换节拍强度。点击光球或按空格，从静止切到三个强度档位。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将level作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 signal-change 事件，detail.level 表示强度。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "level",
+      "number",
+      "2",
+      "初始强度 0 至 3"
+    ]
+  ],
+  "events": [
+    [
+      "signal-change",
+      "detail.level 表示强度"
+    ]
+  ],
+  "example": "<motion-signal-orb level=\"2\"></motion-signal-orb>"
+}

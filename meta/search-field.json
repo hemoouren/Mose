@@ -1,0 +1,32 @@
+{
+  "title": "Search Field",
+  "zh": "伸缩搜索框",
+  "desc": "聚焦时输入框展开，提交时放大镜变成对勾。",
+  "hint": "点击搜索框输入，按回车提交，按 Esc 清空或收起。",
+  "prompt": "实现一个高度 56px 的可伸缩搜索框。默认宽 158px、雾灰底、左侧灰色 Search 和右侧白色圆形放大镜按钮。聚焦时在 420ms 内扩展至 340px 并呈现浅灰绿细焦点边框，输入后出现清除图标。点击放大镜或按回车提交当前关键词，展示 850ms 对勾反馈，宿主可接收查询事件。保持中文输入法正常，Esc 优先清空内容，再次按下收起输入框。支持窄屏、纯键盘操作和清理计时器。 用原生 JavaScript 实现独立组件 <motion-search-field>，样式封装在开放的 Shadow DOM。无需第三方依赖。兼容鼠标、触屏和键盘，为键盘焦点提供高对比度轮廓。用户设置 prefers-reduced-motion 时跳过动画。支持动态属性placeholder（string，默认Search，空值时的占位文案）、value（string，默认空，初始搜索词）。派发可冒泡并穿过 Shadow DOM 的 CustomEvent，query-change 表示搜索词变化，detail 为 { query }，query-submit 表示提交去除首尾空格的查询，detail 为 { query }，实际检索由宿主执行。 图标采用 Kubai Icons 的细线风格。如复用其 SVG 路径请保留所附 MIT 许可。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "placeholder",
+      "string",
+      "Search",
+      "空值时的占位文案"
+    ],
+    [
+      "value",
+      "string",
+      "",
+      "初始搜索词"
+    ]
+  ],
+  "events": [
+    [
+      "query-change",
+      "搜索词变化，detail 为 { query }"
+    ],
+    [
+      "query-submit",
+      "提交去除首尾空格的查询，detail 为 { query }，实际检索由宿主执行"
+    ]
+  ],
+  "example": "<motion-search-field placeholder=\"Search\"></motion-search-field>"
+}

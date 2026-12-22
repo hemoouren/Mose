@@ -1,0 +1,25 @@
+{
+  "title": "Spectrum Drop",
+  "zh": "光谱取色",
+  "group": "按钮与控件",
+  "origin": "BeUI",
+  "icon": "Pipette",
+  "desc": "指示水滴沿光谱滑动，实时展示色相和十六进制色值。",
+  "hint": "拖动光谱，或点击下方颜色样本",
+  "prompt": "开发独立的原生 Web Component <motion-spectrum-drop>，使用 Shadow DOM 隔离样式。白色面板顶部为水滴状预览，纯 CSS 多色渐变条带，原生范围输入绑定色相。下方给出五个调色样本，色块和水滴带白色内发光，点击时水滴弹起，十六进制值同步到输出区，颜色采用 HSL 计算。指示水滴沿光谱滑动，实时展示色相和十六进制色值。拖动光谱，或点击下方颜色样本。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将hue作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 hue-change 事件，detail.hue 与 detail.hex 对应角度和色值。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "hue",
+      "number",
+      "264",
+      "色相 0 到 360"
+    ]
+  ],
+  "events": [
+    [
+      "hue-change",
+      "detail.hue 与 detail.hex 对应角度和色值"
+    ]
+  ],
+  "example": "<motion-spectrum-drop hue=\"264\"></motion-spectrum-drop>"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Edition Picker",
+  "zh": "印刷版画",
+  "desc": "切换相框材质，按 A 系列纸张比例预览海岸摄影。",
+  "hint": "选择相框色样，点选或横向拖动纸张规格。",
+  "prompt": "编写独立的原生 Web Component <motion-edition-picker>，使用开放 Shadow DOM，最大宽度 366px。半暖灰的展墙上悬挂一张海岸照片，真实哑光裱边和环境光，光影仅贴合相框与玻璃。下方标题与乌木、橡木、白漆三种材质样本同排，下面三个尺寸使用可拖动分段滑块。手指松开时滑块带速度吸附，画框按照 A4、A3、A2 之间的平方根比例轻微回弹。 使用 Inter Tight，保留系统字体回退。支持触屏、鼠标、键盘和窄屏，减少动态偏好下跳过位移动画。支持动态属性 name，默认值 Amalfi。交互时派发可冒泡、可穿过 Shadow DOM 的 edition-change 事件，detail 为 { name, frame, size }。字间距统一为 0。",
+  "props": [
+    [
+      "name",
+      "string",
+      "Amalfi",
+      "作品名称"
+    ]
+  ],
+  "events": [
+    [
+      "edition-change",
+      "detail 为 { name, frame, size }"
+    ]
+  ],
+  "example": "<motion-edition-picker name=\"Amalfi\"></motion-edition-picker>",
+  "group": "卡片与媒体",
+  "origin": "Cue Design",
+  "icon": "Frame"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Gate Pass",
+  "zh": "登机牌",
+  "desc": "拉开登机牌，航线和电子条码同步展开。",
+  "hint": "下拉票根或点按 Boarding pass。",
+  "prompt": "开发一个可直接使用的原生 Web Component <motion-gate-pass>。开放式 Shadow DOM 封装，宽度自适应，使用 Inter Tight 字体，保留系统无衬线回退。白色纸质机票，370px 宽。浅雾蓝色登机联，橘红翼标、航空公司和航班号，醒目的机场代码和带微型航迹的弧线，底部展示日期、登机时间、登机口和座位号。穿孔折痕带半圆缺口。拖动下联，条码与姓名透过展开的折纸显现，小飞机沿航迹滑行，松手后根据位移和速度吸附。条码仅作装饰。支持键盘、指针和触控，遵循减少动态偏好。旅客姓名通过 passenger 属性设置，默认为 Casey Lin。触发冒泡且可穿过 Shadow DOM 的 pass-toggle 事件，detail 为 { expanded, passenger }。字间距统一为 0。",
+  "props": [
+    [
+      "passenger",
+      "string",
+      "Casey Lin",
+      "旅客姓名"
+    ]
+  ],
+  "events": [
+    [
+      "pass-toggle",
+      "detail 为 { expanded, passenger }"
+    ]
+  ],
+  "example": "<motion-gate-pass passenger=\"Casey Lin\"></motion-gate-pass>",
+  "group": "卡片与媒体",
+  "origin": "PinUI",
+  "icon": "Plane"
+}

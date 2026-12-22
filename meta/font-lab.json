@@ -1,0 +1,25 @@
+{
+  "title": "Font Lab",
+  "zh": "字距实验室",
+  "desc": "输入短词，试排字体、字重和字距。",
+  "hint": "更换字体并拖动两根滑杆。",
+  "prompt": "淡青柠黄字样实验卡，字样默认 500 字重，调整字重时柔和过渡，大字号可编辑单词，底部白色标签切换无衬线、衬线、等宽字体，连续调整字距和字重，短词等比例缩放。输入短词，试排字体、字重和字距。更换字体并拖动两根滑杆。以原生 JavaScript 创建独立的 <motion-font-lab> 自定义元素，开放 Shadow DOM 封装样式，无第三方依赖，默认宽 380px 并响应窄容器。支持指针、触摸和键盘操作，尊重 prefers-reduced-motion。可配置属性为 text（string，默认 Forma，初始文字（最多 12 字）），运行时属性更新后重绘。派发可冒泡、可穿过 Shadow DOM 的 font-change 自定义事件，detail 为 { text, family, weight, tracking }，字距单位 em。 常规标签 450 字重，辅助文字色约 68% 不透明度。面板仅用极浅描边分层，交互状态变化在 180–320ms 内缓出。初始字距为 0，通过滑块手动修改字距。",
+  "props": [
+    [
+      "text",
+      "string",
+      "Forma",
+      "初始文字（最多 12 字）"
+    ]
+  ],
+  "events": [
+    [
+      "font-change",
+      "detail 为 { text, family, weight, tracking }，字距单位 em"
+    ]
+  ],
+  "example": "<motion-font-lab text=\"Forma\"></motion-font-lab>",
+  "group": "文字与排版",
+  "origin": "Uberdesigner",
+  "icon": "Type"
+}

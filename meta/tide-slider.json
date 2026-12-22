@@ -1,0 +1,25 @@
+{
+  "title": "Tide Slider",
+  "zh": "潮汐滑杆",
+  "group": "按钮与控件",
+  "origin": "BeUI",
+  "icon": "Waves",
+  "desc": "动态水面随百分比升降，用水波显示当前刻度。",
+  "hint": "在水槽内上下拖动或按上下方向键",
+  "prompt": "开发独立的原生 Web Component <motion-tide-slider>，使用 Shadow DOM 隔离样式。带白色内发光的浅灰圆角容器中绘制两层不同相位的鲜绿渐变 SVG 波浪，水平循环并随着输入值上下平移。底部的百分比随水位切换明暗以保证对比度。使用垂直方向的原生 range，保证 0 和 100 可达。动态水面随百分比升降，用水波显示当前刻度。在水槽内上下拖动或按上下方向键。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将value作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 tide-change 事件，detail.value 为水位 0 到 100。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "value",
+      "number",
+      "62",
+      "初始水位百分比"
+    ]
+  ],
+  "events": [
+    [
+      "tide-change",
+      "detail.value 为水位 0 到 100"
+    ]
+  ],
+  "example": "<motion-tide-slider value=\"62\"></motion-tide-slider>"
+}

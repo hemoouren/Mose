@@ -1,0 +1,25 @@
+{
+  "title": "Week Planner",
+  "zh": "一周日历",
+  "group": "工具与面板",
+  "origin": "EasyUI",
+  "icon": "CalendarRange",
+  "desc": "轻量周视图支持跨周翻页，始终保留选中日期。",
+  "hint": "用箭头切换周，点选日期或用左右键增减一天",
+  "prompt": "开发独立的原生 Web Component <motion-week-planner>，使用 Shadow DOM 隔离样式。顶部放置动态英文年月和一对圆形日历翻页键。下一行展示周一到周日，选中日为炭黑胶囊，日期文字在切换周时依次滑入。跨月时同步更新标题，以 UTC 日历计算避免夏令时误差。轻量周视图支持跨周翻页，始终保留选中日期。用箭头切换周，点选日期或用左右键增减一天。界面文案用系统无衬线字体，常规字重 400，标题字重 500，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将date作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 date-change 事件，detail.date 为选中日期 YYYY-MM-DD。字间距统一为 0。",
+  "props": [
+    [
+      "date",
+      "string",
+      "",
+      "起始日期 YYYY-MM-DD，留空取本地今天"
+    ]
+  ],
+  "events": [
+    [
+      "date-change",
+      "detail.date 为选中日期 YYYY-MM-DD"
+    ]
+  ],
+  "example": "<motion-week-planner date=\"\"></motion-week-planner>"
+}

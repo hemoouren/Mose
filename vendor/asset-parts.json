@@ -1,0 +1,11 @@
+[
+  {
+    "output": "media/prism.webp",
+    "parts": [
+      "vendor/asset-parts/prism.webp.0",
+      "vendor/asset-parts/prism.webp.1",
+      "vendor/asset-parts/prism.webp.2",
+      "vendor/asset-parts/prism.webp.3"
+    ]
+  }
+]

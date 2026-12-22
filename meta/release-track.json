@@ -1,0 +1,25 @@
+{
+  "title": "Release Track",
+  "zh": "发布轨迹",
+  "group": "工具与面板",
+  "origin": "Skecher UI",
+  "icon": "GitBranch",
+  "desc": "在时间轴上选择版本，沿分支查看每次变更。",
+  "hint": "点按时间轴节点或用上下键浏览版本",
+  "prompt": "开发独立的原生 Web Component <motion-release-track>，使用 Shadow DOM 隔离样式。深灰色面板中以鲜绿色细竖线串起版本，标签右侧为等宽日期。选中时绘制到当前节点，底部内嵌的版本说明平滑抬升。将版本信息放在可编辑的数组内，说明使用纯文本输出。在时间轴上选择版本，沿分支查看每次变更。点按时间轴节点或用上下键浏览版本。界面文案用系统无衬线字体，常规字重 400，标题字重 500，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将selected作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 version-select 事件，detail.version 表示版本号，detail.index 为索引。字间距统一为 0。",
+  "props": [
+    [
+      "selected",
+      "number",
+      "2",
+      "选中版本索引"
+    ]
+  ],
+  "events": [
+    [
+      "version-select",
+      "detail.version 表示版本号，detail.index 为索引"
+    ]
+  ],
+  "example": "<motion-release-track selected=\"2\"></motion-release-track>"
+}

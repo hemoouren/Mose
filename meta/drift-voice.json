@@ -1,0 +1,38 @@
+{
+  "title": "Drift Voice",
+  "zh": "潮汐语音球",
+  "desc": "一颗随音量起伏的青瓷色云球。开始后，按钮展开成静音、暂停和结束。",
+  "hint": "点击 Start 开始本地模拟，点球体切换状态。不会调用麦克风。",
+  "example": "<motion-drift-voice label=\"Talk to Drift\"></motion-drift-voice>",
+  "props": [
+    [
+      "label",
+      "string",
+      "Talk to Drift",
+      "卡片主标题"
+    ],
+    [
+      "state",
+      "string",
+      "auto",
+      "auto 自动演示，或由宿主设定 idle、listening、thinking、speaking、paused"
+    ],
+    [
+      "level",
+      "number",
+      "",
+      "输入 0 至 1 的音量，留空自动模拟起伏"
+    ]
+  ],
+  "events": [
+    [
+      "voice-change",
+      "状态切换时提供 state、muted 和 seconds"
+    ],
+    [
+      "mute-change",
+      "静音切换时提供 state、muted 和 seconds"
+    ]
+  ],
+  "prompt": "编写原生独立 Web Component <motion-drift-voice>，用 Shadow DOM 隔离样式。宽度上限 336px 的白色语音会话卡，顶栏左侧标题和灰色短注，右侧用等宽数字计时。主体是一颗青瓷色云球，在 Canvas 里用球面投影、多层噪声和折射光渲染有深度的云雾流动。不要给卡片添加彩色投影。底部深色胶囊按钮在开始后分离成静音、暂停和结束三个圆按钮，支持键盘、触屏、焦点转移。自动模式中聆听 3.2 秒，思考 1.55 秒，回应 3.6 秒，循环演示。聆听时根据输入强度缓慢起伏，思考时加快旋转，回应时平滑转成雾青色。状态标签用短距离位移和透明度切换。页面隐藏或滚出屏幕时停止绘制，在减少动态效果偏好下保持静态。仅展示本地模拟，不读取麦克风，也不发起网络请求。宿主可以通过属性实时传入状态和音量。"
+}

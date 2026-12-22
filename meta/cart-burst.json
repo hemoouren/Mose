@@ -1,0 +1,25 @@
+{
+  "title": "Cart Burst",
+  "zh": "飞入购物袋",
+  "group": "动效与交互",
+  "origin": "Skecher UI",
+  "icon": "ShoppingBag",
+  "desc": "包袋试色，加购时商品沿弧线飞向购物袋。",
+  "hint": "左右滑动试色，轻点加购或移除。",
+  "prompt": "编写独立的原生 Web Component <motion-cart-burst>，用开放式 Shadow DOM 封装。设计一个 316px 宽的白色皮具商品卡片。主图使用橙色皮包的静物摄影，保留车线和自然光影。向左右滑动或点选色板在橘色、橄榄绿、黑色间切换，图像调色衔接细微缩放，色名用 220ms 轻移淡入。下方一枚深色圆角按钮同时展示 Add to bag 和价格。点击加购，从商品中心生成当前颜色的圆形缩略图，按容器实际尺寸计算弧线，在 468ms 内缩小飞入右上角的半透明计数区，末段与角标回弹衔接。支持连点加购，减号按后进先出顺序删除，空袋隐藏减号。界面使用 Inter Tight 字体和系统中文回退，支持窄容器、键盘、触控，尊重减少动态效果偏好。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "name",
+      "string",
+      "Lina Mini",
+      "商品名"
+    ]
+  ],
+  "events": [
+    [
+      "cart-change",
+      "detail.count 是购物袋内件数，detail.colors 为颜色名数组"
+    ]
+  ],
+  "example": "<motion-cart-burst name=\"Lina Mini\"></motion-cart-burst>"
+}

@@ -1,0 +1,29 @@
+{
+  "title": "City Ride",
+  "zh": "折叠城市地图",
+  "desc": "沿着旧金山海湾查看路线，把半调印刷地图折回一张随身卡。",
+  "hint": "悬停或点按地标看随行笔记，点地图图标收折或展开，滑动选择出行方式。",
+  "prompt": "用原生 Web Component 开发 <motion-city-ride>。开放式 Shadow DOM 封装，Inter Tight 字体和系统中文回退，字间距为 0，默认宽 396px。描绘旧金山北岸的简化港区地图，以浅蓝半调点阵组成湾面，浅灰网点表现街区，保留白色街道、绿色公园、码头和织纹。橘红路线连接地点，编号标记与立体水滴图钉可悬停、点按或聚焦查看沿途笔记。默认展开，点击地图按钮，三等分画面的左右两片沿真实折缝依次翻转，收成略有倾斜的随身地图卡。点卡片可按反序展开。用同一份 SVG 地图切分视口，折叠时路线保持连续，翻面可见封皮。独立白色控制区展示目的地、分钟数、三档交通方式。黑色选中胶囊跟随拖动平移，切换路线时从起点重新描线，抵达时目的地图钉轻跳。支持触控、键盘方向键、减少动效和自适应宽度。默认 destination 为 Pier 37。出行选择松手才触发 route-change，detail 为 { destination, mode, minutes }。折叠变化触发 map-fold，detail 为 { folded }。两个事件均冒泡且穿过 Shadow DOM。",
+  "props": [
+    [
+      "destination",
+      "string",
+      "Pier 37",
+      "目的地"
+    ]
+  ],
+  "events": [
+    [
+      "route-change",
+      "切换出行方式，detail 为 { destination, mode, minutes }"
+    ],
+    [
+      "map-fold",
+      "收折或展开地图，detail.folded 表示折叠状态"
+    ]
+  ],
+  "example": "<motion-city-ride destination=\"Pier 37\"></motion-city-ride>",
+  "group": "卡片与媒体",
+  "origin": "PinUI",
+  "icon": "Car"
+}

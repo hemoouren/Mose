@@ -1,0 +1,31 @@
+{
+  "title": "Neon Launch",
+  "zh": "发射按钮",
+  "group": "按钮与控件",
+  "origin": "EasyUI",
+  "icon": "Send",
+  "desc": "光轨沿按钮边缘巡航，纸飞机划过光轨后变成完成标记。",
+  "hint": "点击或按回车触发一次发送演示",
+  "prompt": "开发独立的原生 Web Component <motion-neon-launch>，使用 Shadow DOM 隔离样式。在炭黑圆角按钮边缘做银白色细光带，确认文字轻轻上浮，用锥形渐变旋转。纸飞机先蓄力再斜向飞出，文案切成确认态，短暂停留后恢复。动画期间屏蔽重复提交，离开页面后清除定时器。光轨沿按钮边缘巡航，纸飞机划过光轨后变成完成标记。点击或按回车触发一次发送演示。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将label、done作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 launch 事件，detail.label 为发送前文案。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Send invite",
+      "按钮文字"
+    ],
+    [
+      "done",
+      "string",
+      "Sent",
+      "完成文字"
+    ]
+  ],
+  "events": [
+    [
+      "launch",
+      "detail.label 为发送前文案"
+    ]
+  ],
+  "example": "<motion-neon-launch label=\"Send invite\" done=\"Sent\"></motion-neon-launch>"
+}

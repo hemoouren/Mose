@@ -1,0 +1,25 @@
+{
+  "title": "Scene Lens",
+  "zh": "液态玻璃镜",
+  "desc": "沿海岸拖动一颗玻璃球，观察边缘折射与轻微色散。",
+  "hint": "移动指针、拖动或按方向键，回车居中。",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 实现可独立引入的 <motion-scene-lens>。以 coast.webp 海岸照片铺满 8:5 展示区，画面内没有可见文字。用 Canvas 对玻璃球下方的像素做非线性径向采样，玻璃中心按 zoom 放大，球沿弯折并出现窄幅 RGB 色散，叠加弧面高光和接触阴影。球径为画面的 36%，初始对准帆船。指针跟随采用弹簧阻尼，触控拖拽保留抓取偏移，键盘可移动。按分辨率预计算位移表，双线性插值，停稳停止绘制。界面字距固定为 0，布局间距使用 2px 网格，支持触摸、键盘和减少动态效果模式。组件卸载时释放观察器与动画帧。",
+  "props": [
+    [
+      "zoom",
+      "number",
+      "2",
+      "倍率 1.2–4"
+    ]
+  ],
+  "events": [
+    [
+      "lens-change",
+      "detail 为归一化坐标 { x, y, zoom }"
+    ]
+  ],
+  "example": "<motion-scene-lens zoom=\"2\"></motion-scene-lens>",
+  "group": "动效与交互",
+  "origin": "Cue Design",
+  "icon": "ScanSearch"
+}

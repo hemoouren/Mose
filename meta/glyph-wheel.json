@@ -1,0 +1,41 @@
+{
+  "title": "Glyph Wheel",
+  "zh": "旋转字盘",
+  "desc": "弧形字盘上的字符经过游标时会在中央放大。",
+  "hint": "左右移动选择字形，上下移动调整字盘直径",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 制作 <motion-glyph-wheel>。深墨蓝圆盘用青绿色细线描边，沿圆周排列青绿小字，顶部白色指针指向选中字，盘心用青绿色大衬线字显示字形。在 720 × 450 的设计坐标内绘制，按容器等比例缩放，自适应高像素密度屏。左右移动选择字形，上下移动调整字盘直径。支持方向键微调。切出视口或隐藏页面时暂停帧循环，卸载时清理，减少动态效果模式下默认静止。通过 label 自定义展示文字。不使用外部网络资源。字盘经过新字母时，中央字形沿旋转方向做 170ms、12px 的小幅渐入，快速拖动只显示最新字母。展示区无额外播放按钮，点击只调整画面焦点。宿主可通过 playing 属性控制动画。",
+  "props": [
+    [
+      "label",
+      "string",
+      "ABCDEFGHIJKLMNOPQRSTUVWX",
+      "主文字，建议不超过 24 个字符"
+    ],
+    [
+      "speed",
+      "number",
+      "1",
+      "自动动画的速度倍数，范围 0.1 到 3"
+    ],
+    [
+      "playing",
+      "boolean",
+      "true",
+      "初始是否播放，设为 false 后仍可用指针调整"
+    ]
+  ],
+  "events": [
+    [
+      "focus-change",
+      "拖动或按方向键时，detail.x 和 detail.y 为归一化坐标，范围 0 到 1"
+    ],
+    [
+      "play-change",
+      "宿主修改 playing 时，detail.playing 表示当前动画开关状态"
+    ]
+  ],
+  "example": "<motion-glyph-wheel label=\"ABCDEFGHIJKLMNOPQRSTUVWX\" speed=\"1\"></motion-glyph-wheel>",
+  "origin": "Unslop",
+  "group": "文字与排版",
+  "icon": "Rotate3d"
+}

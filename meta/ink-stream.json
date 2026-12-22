@@ -1,0 +1,31 @@
+{
+  "title": "Ink Stream",
+  "zh": "墨迹流式排版",
+  "group": "文字与排版",
+  "origin": "Skecher UI",
+  "icon": "TextCursorInput",
+  "desc": "文字逐词浮现，完整显示两秒后自动重播。",
+  "hint": "每轮结束后停留两秒，再从首词开始。",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 实现独立的 <motion-ink-stream>。画面只有居中的衬线斜体文字，背景透明，不放面板、图标、进度线或播放按钮。字体随容器宽度在 22 到 30px 之间变化，字距为 0，颜色通过 --ink-stream-color 配置，默认 #333。按词和标点分段，预留整段的排版位置，每段在 380ms 内从下方 5px 浮现并由模糊变清晰。末段动画结束后停留两秒再自动重播。使用 text 设置文本，pace 设置分段间隔，默认 155ms。开始和结束时发送可冒泡并穿过 Shadow DOM 的 stream-change 事件，detail.state 为 playing 或 finished，detail.progress 为 0 至 1 的进度。更新属性或卸载时清理计时器和监听器。开启减少动态效果时静态显示全文。",
+  "props": [
+    [
+      "text",
+      "string",
+      "Under a silver sky, the quiet city slowly comes to life.",
+      "展示文字"
+    ],
+    [
+      "pace",
+      "number",
+      "155",
+      "每段间隔毫秒"
+    ]
+  ],
+  "events": [
+    [
+      "stream-change",
+      "detail.state 为 playing 或 finished，detail.progress 为 0 至 1 的进度"
+    ]
+  ],
+  "example": "<motion-ink-stream text=\"Under a silver sky, the quiet city slowly comes to life.\" pace=\"155\"></motion-ink-stream>"
+}

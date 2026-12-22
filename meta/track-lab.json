@@ -1,0 +1,41 @@
+{
+  "title": "Track Lab",
+  "zh": "字距标尺",
+  "desc": "在黄绿色底上拖动单词，调节字距和倾斜角度。",
+  "hint": "左右拖动调节字距，上下拖动调整斜体",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 制作 <motion-track-lab>。黄绿色画布上只展示居中的近黑色无衬线单词。按字符测量宽度，横向拖动时动态调节间距，纵向拖动时调整倾角。按实际字形的上下边界对齐视觉中心。画布中不添加标题栏、读数、刻度、参考线或边框。在 720 × 450 的设计坐标内绘制，按容器等比例缩放，自适应高像素密度屏。左右拖动调节字距，上下拖动调整斜体。支持方向键微调。切出视口或隐藏页面时暂停帧循环，卸载时清理，减少动态效果模式下默认静止。通过 label 自定义展示文字。不使用外部网络资源。播放时，首次出现及文案改变时按字形从左到右错开 160ms，单字用 270ms 的三次缓出从基线下方回位。展示区无额外播放按钮，点击只调整画面焦点。宿主可通过 playing 属性控制动画。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Track",
+      "主文字，建议不超过 5 个字符"
+    ],
+    [
+      "speed",
+      "number",
+      "1",
+      "自动动画的速度倍数，范围 0.1 到 3"
+    ],
+    [
+      "playing",
+      "boolean",
+      "true",
+      "初始是否播放，设为 false 后仍可用指针调整"
+    ]
+  ],
+  "events": [
+    [
+      "focus-change",
+      "拖动或按方向键时，detail.x 和 detail.y 为归一化坐标，范围 0 到 1"
+    ],
+    [
+      "play-change",
+      "宿主修改 playing 时，detail.playing 表示当前动画开关状态"
+    ]
+  ],
+  "example": "<motion-track-lab label=\"Track\" speed=\"1\"></motion-track-lab>",
+  "origin": "Unslop",
+  "group": "文字与排版",
+  "icon": "MoveHorizontal"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Market Candles",
+  "zh": "蜡烛行情",
+  "group": "工具与面板",
+  "origin": "EasyUI",
+  "icon": "ChartCandlestick",
+  "desc": "沿着蜡烛图移动，价格逐位翻滚，时间标记跟随当前蜡烛。",
+  "hint": "滑动或用方向键查看价格，切换 1D 和 1W 对比走势。",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 实现可独立引入的 <motion-market-candles>。420px 宽的深石墨色行情卡，圆角 24px，内边距 20px。左上为市场代号及 USD，右侧使用滑动底片切换 1D 和 1W。大号等宽数字按位独立裁剪，行情上行向上、下行向下滚动，仅更新变化的数位，快速移动时取消上一轮动画。旁边显示相对开盘涨跌比例。19 根薄荷绿和珊瑚红蜡烛按时间错峰伸展，沿图滑动时高亮当前蜡烛并在上方跟随显示时间，离开回到最新价格。图底不显示数值行，开高低收通过可访问标签和 candle-select 事件提供。界面字距固定为 0，布局间距使用 2px 网格，支持触摸、键盘和减少动态效果模式。组件卸载时释放观察器与动画帧。",
+  "props": [
+    [
+      "symbol",
+      "string",
+      "FLUX",
+      "示例代号"
+    ]
+  ],
+  "events": [
+    [
+      "candle-select",
+      "detail.period 标记周期，detail.index 和 detail.ohlc 对应序号与开高低收"
+    ]
+  ],
+  "example": "<motion-market-candles symbol=\"FLUX\"></motion-market-candles>"
+}

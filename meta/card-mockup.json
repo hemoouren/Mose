@@ -1,0 +1,25 @@
+{
+  "title": "Card Mockup",
+  "zh": "名片打样",
+  "desc": "名片双色打样，随手势翻到背面。",
+  "hint": "轻点翻面，左右拖动或更换纸色。",
+  "prompt": "编写独立的原生 Web Component <motion-card-mockup>，用开放式 Shadow DOM 封装。用低饱和人物摄影、几何烫印标识和常规字重字标做一张实体工作室名片。正面右侧 45% 是满版肖像，正片叠底透出纸色，左侧排两行工作室名。用细微纸纤维噪点、随视角滑动的亮面和亚像素接触阴影表现纸质。反面保留署名、业务方向和城市。四款纸色为珊瑚橙、雾蓝、淡粉、粉白。鼠标移入时根据横纵位置绕两轴倾斜，横拖时按距离实时转动，松手跨过 24% 卡宽后沿当前方向完成翻页，否则回到原面。单击、回车和 Flip 键也能切换。卡片使用透视和真实双面 3D 变换，翻转在 620ms 内缓出，纸色切换不重置当前面。界面使用 Inter Tight 字体和系统中文回退，支持窄容器、键盘、触控，尊重减少动态效果偏好。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "brand",
+      "string",
+      "Caro Studio",
+      "工作室名"
+    ]
+  ],
+  "events": [
+    [
+      "card-change",
+      "detail 为 { brand, back, paper }，paper 是十六进制颜色"
+    ]
+  ],
+  "example": "<motion-card-mockup brand=\"Caro Studio\"></motion-card-mockup>",
+  "group": "动效与交互",
+  "origin": "Uberdesigner",
+  "icon": "Contact"
+}

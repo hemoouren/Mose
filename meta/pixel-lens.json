@@ -1,0 +1,25 @@
+{
+  "title": "Pixel Lens",
+  "zh": "像素透镜",
+  "group": "动效与交互",
+  "origin": "Skecher UI",
+  "icon": "ScanSearch",
+  "desc": "在像素化人像上移动透镜，查看清晰细节。",
+  "hint": "拖动放大镜，点按锁定，再点解锁。",
+  "prompt": "编写独立的原生 Web Component <motion-pixel-lens>，用开放式 Shadow DOM 封装。在 4:5 圆角画幅内使用一张高端时尚肖像，默认镜片对准眼睛。保持同一个居中裁切，将照片缩到 36 × 45 像素，再用最近邻放大为背景。用圆形裁切显示原始分辨率图像，镜片边缘带双层极细玻璃高光，右上角放置半透明锁定图标。鼠标移动按实际帧间隔做指数阻尼跟随，按下拖动时半径放大到 118%，跟随时间常数缩短到 16ms，抬起后平滑复原。拖动与点按分开判定，点击或按空格锁定和解锁，支持方向键调整位置。停止运动后不再请求帧。界面使用 Inter Tight 字体和系统中文回退，支持窄容器、键盘、触控，尊重减少动态效果偏好。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "radius",
+      "number",
+      "74",
+      "镜片半径像素"
+    ]
+  ],
+  "events": [
+    [
+      "lens-lock",
+      "detail.locked 表示锁定状态，detail.x 和 detail.y 为相对位置"
+    ]
+  ],
+  "example": "<motion-pixel-lens radius=\"74\"></motion-pixel-lens>"
+}

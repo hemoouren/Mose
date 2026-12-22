@@ -1,0 +1,38 @@
+{
+  "title": "Upload Button",
+  "zh": "文件选择按钮",
+  "desc": "选取文件后，虚线按钮变成带对勾的可移除文件标签。",
+  "hint": "点击选择本地文件，叉号可清除选择。",
+  "prompt": "设计高 56px 的文件选择按钮。全圆角，浅灰底配间隔均匀的灰色虚线边框，左侧线性托盘和上箭头，右侧为 Upload。悬停时描边加深并使箭头上浮。激活时打开系统文件选择器，选择后切成浅绿底和深绿色对勾，展示文件名、多文件数量与右侧叉号。超长名称省略，点击名称重新选择，点击叉号清空。通过事件提供真实 File 对象，不上传或读取文件，不能把选择完成标成已上传。 用原生 JavaScript 实现独立组件 <motion-upload-button>，样式封装在开放的 Shadow DOM。无需第三方依赖。兼容鼠标、触屏和键盘，为键盘焦点提供高对比度轮廓。用户设置 prefers-reduced-motion 时跳过动画。支持动态属性label（string，默认Upload，按钮文字）、accept（string，默认空，传给系统文件选择器的 accept 属性，默认不限类型）、multiple（boolean，默认true，是否允许多选文件）。派发可冒泡并穿过 Shadow DOM 的 CustomEvent，file-select 表示选择文件，detail 为 { files }，files 为 File 数组，file-clear 表示移除选择，detail 为 { files: [] }。 图标采用 Kubai Icons 的细线风格。如复用其 SVG 路径请保留所附 MIT 许可。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Upload",
+      "按钮文字"
+    ],
+    [
+      "accept",
+      "string",
+      "",
+      "传给系统文件选择器的 accept 属性，默认不限类型"
+    ],
+    [
+      "multiple",
+      "boolean",
+      "true",
+      "是否允许多选文件"
+    ]
+  ],
+  "events": [
+    [
+      "file-select",
+      "选择文件，detail 为 { files }，files 为 File 数组"
+    ],
+    [
+      "file-clear",
+      "移除选择，detail 为 { files: [] }"
+    ]
+  ],
+  "example": "<motion-upload-button multiple=\"true\"></motion-upload-button>"
+}

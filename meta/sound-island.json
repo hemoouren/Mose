@@ -1,0 +1,58 @@
+{
+  "title": "Sound Island",
+  "zh": "灵动音乐岛",
+  "desc": "白色频谱紧贴进度条，随音乐起伏。点封面收成胶囊，播放不中断。",
+  "hint": "播放音乐查看实时频谱，拖动进度条定位，点封面切换大小。",
+  "prompt": "用原生 Web Component 实现 motion-sound-island。#333333 纯色面板宽 396px，圆角 28px，内边距 24px，不加投影。左上放 64px 花卉封面，右侧排 20px 白色曲名与 15px 浅灰艺人名，右侧留白。中部用高分辨率 Canvas 在普通线性进度条上沿紧贴绘制细密的白色圆点。用户主动播放后，将原生 audio 同时连接 Web Audio 输出和 AnalyserNode，以 2048 点 FFT 采样，低频靠近中央，左右按对数分配频带。根据实际能量控制点阵高度与亮度，快速抬升、柔和衰减，暂停或静音时落回一条静态微波。没有分析能力或音源跨域时保留普通播放和静态波形。不要请求麦克风。白色 4px 进度条扩大到 44px 触控区，拖动定位，方向键每次微调 1 秒。下方以浅色等宽数字标记当前时间和总时长，每秒只滚入变化的数字。底部用白色按钮和图标表示静音、后退 5 秒、播放或暂停、前进 5 秒和循环。点封面可收成宽 232px 的胶囊，保留迷你播放键且音乐连续。切换曲名和艺人时错开 45ms，轻移淡入。开放式 Shadow DOM，响应窄容器。字间距保持 0，间距采用偶数像素，键盘焦点以白色轻提示。减少动态效果时波形静止，时间仍更新。离开页面或更换音源时释放音频资源。",
+  "props": [
+    [
+      "track",
+      "string",
+      "In Bloom",
+      "曲名"
+    ],
+    [
+      "artist",
+      "string",
+      "Motion Studies",
+      "创作者"
+    ],
+    [
+      "src",
+      "string",
+      "内置 MP3",
+      "内置音频、同源 HTTP(S) 或 data 音频支持实时频谱。跨域音源使用原生播放和静态波形。"
+    ],
+    [
+      "cover",
+      "string",
+      "内置花朵",
+      "封面图片地址"
+    ],
+    [
+      "compact",
+      "boolean",
+      "false",
+      "设为 true 时以胶囊状态打开"
+    ]
+  ],
+  "events": [
+    [
+      "island-toggle",
+      "detail.compact 表示是否收起"
+    ],
+    [
+      "playback-change",
+      "detail.playing 表示是否播放，detail.time 为当前秒数"
+    ],
+    [
+      "island-seek",
+      "detail.time 为跳转后的秒数"
+    ],
+    [
+      "island-error",
+      "detail.code 是浏览器提供的媒体错误代码，无法获取时为 0"
+    ]
+  ],
+  "example": "<motion-sound-island track=\"In Bloom\" compact=\"false\"></motion-sound-island>"
+}

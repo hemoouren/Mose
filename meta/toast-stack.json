@@ -1,0 +1,32 @@
+{
+  "title": "Toast Stack",
+  "zh": "层叠通知",
+  "desc": "通知依次弹出，关闭任一条后，其余通知会平滑补位。",
+  "hint": "向侧面滑动通知或点击关闭，底部按钮可重新播放。",
+  "prompt": "构建宽 374px 的竖向通知组。四条白色、淡灰描边的通知依次显示上传完成、新留言、链接将过期和已收藏。左侧为 35px 圆角图标底，依次为淡绿、灰、米杏与淡珊瑚，正文以 15px 标题和 13px 灰色说明分层。右侧是关闭按钮。各项相隔 65ms 依次上浮淡入，支持横向拖动。滑动未达宽度的 24% 则回位，超过则侧飞淡出，再折叠高度。点按底部圆形刷新按钮，图标旋转一周并恢复全部通知。 用原生 JavaScript 实现独立 Web Component <motion-toast-stack>，样式封装在开放的 Shadow DOM 内，无需第三方依赖。支持键盘、触屏和鼠标，兼容 prefers-reduced-motion，窄屏自动适配。可配置属性为 count（number，默认 4，初始条数，范围 1 至 4）、messages（JSON，默认 内置通知，自定义通知的 JSON 数组，每项含 title 和 body 字符串）。交互时派发可冒泡并穿过 Shadow DOM 的 CustomEvent，toast-dismiss 表示关闭通知，detail 为 { index, title }，index 从 0 开始，toast-replay 表示重新播放，detail.count 为通知总数。字间距统一为 0。",
+  "props": [
+    [
+      "count",
+      "number",
+      "4",
+      "初始条数，范围 1 至 4"
+    ],
+    [
+      "messages",
+      "JSON",
+      "内置通知",
+      "自定义通知的 JSON 数组，每项含 title 和 body 字符串"
+    ]
+  ],
+  "events": [
+    [
+      "toast-dismiss",
+      "关闭通知，detail 为 { index, title }，index 从 0 开始"
+    ],
+    [
+      "toast-replay",
+      "重新播放，detail.count 为通知总数"
+    ]
+  ],
+  "example": "<motion-toast-stack count=\"4\"></motion-toast-stack>"
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Cookie Dial",
+  "zh": "曲奇偏好盘",
+  "group": "工具与面板",
+  "origin": "Skecher UI",
+  "icon": "Cookie",
+  "desc": "每次改变偏好，圆盘上的一块曲奇会滑入或弹开。",
+  "hint": "切换两个开关，按保存提交当前偏好",
+  "prompt": "开发独立的原生 Web Component <motion-cookie-dial>，使用 Shadow DOM 隔离样式。奶油色面板上用 CSS 裁剪路径将曲奇分成三瓣，巧克力豆使用小圆点绘制。必要项目恒定点亮，两个附加选项分别绑定一瓣。状态变更只在点击保存时对外发送，不主动读写 Cookie。每次改变偏好，圆盘上的一块曲奇会滑入或弹开。切换两个开关，按保存提交当前偏好。界面文案用系统无衬线字体，常规字重 400，标题字重 500，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将analytics、preferences作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 preferences-save 事件，detail.analytics 与 detail.preferences 是两个布尔值。字间距统一为 0。",
+  "props": [
+    [
+      "analytics",
+      "string",
+      "false",
+      "初始分析偏好"
+    ],
+    [
+      "preferences",
+      "string",
+      "true",
+      "初始个性化偏好"
+    ]
+  ],
+  "events": [
+    [
+      "preferences-save",
+      "detail.analytics 与 detail.preferences 是两个布尔值"
+    ]
+  ],
+  "example": "<motion-cookie-dial analytics=\"false\" preferences=\"true\"></motion-cookie-dial>"
+}

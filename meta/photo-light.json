@@ -1,0 +1,25 @@
+{
+  "title": "Photo Light",
+  "zh": "光斑编辑",
+  "desc": "移动局部补光中心，拖动滑轨改变光强。",
+  "hint": "触摸图片或使用方向键定位光斑。",
+  "prompt": "摄影调光工作台以浅蓝衬衫和深色帽子的写实人像为底，在图层上叠加径向明暗遮罩及暖色光斑。白色十字代表光源位置，按下时轻微放大，底部浅蓝色滑杆调节明暗。移动局部补光中心，拖动滑轨改变光强。触摸图片或使用方向键定位光斑。以原生 JavaScript 创建独立的 <motion-photo-light> 自定义元素，开放 Shadow DOM 封装样式，无第三方依赖，默认宽 410px 并响应窄容器。支持指针、触摸和键盘操作，尊重 prefers-reduced-motion。可配置属性为 power（number，默认 78，光强 0–100），运行时属性更新后重绘。派发可冒泡、可穿过 Shadow DOM 的 light-change 自定义事件，detail 为 { x, y, power }，坐标以百分比表示。 常规标签 400 字重，辅助文字色约 68% 不透明度。面板仅用极浅描边分层，交互状态变化在 180–320ms 内缓出。字间距统一为 0。",
+  "props": [
+    [
+      "power",
+      "number",
+      "78",
+      "光强 0–100"
+    ]
+  ],
+  "events": [
+    [
+      "light-change",
+      "detail 为 { x, y, power }，坐标以百分比表示"
+    ]
+  ],
+  "example": "<motion-photo-light power=\"78\"></motion-photo-light>",
+  "group": "工具与面板",
+  "origin": "Uberdesigner",
+  "icon": "Lightbulb"
+}

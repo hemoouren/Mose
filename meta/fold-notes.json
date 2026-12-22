@@ -1,0 +1,25 @@
+{
+  "title": "Fold Notes",
+  "zh": "折叠笔记",
+  "group": "工具与面板",
+  "origin": "EasyUI",
+  "icon": "NotebookTabs",
+  "desc": "像翻索引卡一样浏览笔记，展开一项时收起上一项。",
+  "hint": "点击标题展开或收起，可通过 Tab 切换",
+  "prompt": "开发独立的原生 Web Component <motion-fold-notes>，使用 Shadow DOM 隔离样式。设计三张错叠的嫩绿、淡紫和奶黄色索引笺，左侧为同色系加粗序号，右侧炭灰圆形加号展开时旋转成叉。正文采用网格从零行高渐进到一行，内容从上缘翻开，标签使用可访问的展开按钮。像翻索引卡一样浏览笔记，展开一项时收起上一项。点击标题展开或收起，可通过 Tab 切换。界面文案用系统无衬线字体，常规字重 400，标题字重 500，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将open作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 note-toggle 事件，detail.open 为展开项编号，0 表示折叠。字间距统一为 0。",
+  "props": [
+    [
+      "open",
+      "number",
+      "1",
+      "默认展开的笔记，0 表示全收起"
+    ]
+  ],
+  "events": [
+    [
+      "note-toggle",
+      "detail.open 为展开项编号，0 表示折叠"
+    ]
+  ],
+  "example": "<motion-fold-notes open=\"1\"></motion-fold-notes>"
+}

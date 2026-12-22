@@ -1,0 +1,34 @@
+{
+  "title": "Progress Card",
+  "zh": "传输进度卡",
+  "desc": "三张缩略图收拢在进度条旁，暂停、取消和重试都有即时反馈。",
+  "hint": "暂停进度或取消，点回转箭头重试",
+  "prompt": "构建 motion-progress-card 原生 Web Component。白色圆角面板、1px 浅灰描边、三张错叠旅拍照片、柔和灰色百分比、暂停与取消按钮。5px 炭黑水平进度条，完成转绿，暂停变灰。状态标题从下方 4px 处渐入，按钮图标轻微缩放。通过 requestAnimationFrame 计时。外部设置 value 切换为暂停显示，可用于同步宿主进度。支持暂停、继续、取消、重试、窄屏、减少动态和 ARIA 进度语义。仅演示进度，不发起请求。百分比用固定宽度和等宽数字，跨过整十时轻移 2px，不要让相邻元素跳动。字间距统一为 0。",
+  "props": [
+    [
+      "value",
+      "number",
+      "32",
+      "省略时自动演示，显式赋值时暂停并同步为 0 到 100 的百分比"
+    ],
+    [
+      "label",
+      "string",
+      "Uploading",
+      "进行中的状态文字"
+    ],
+    [
+      "duration",
+      "number",
+      "8400",
+      "完整进度的模拟时长，单位 ms，最少 500"
+    ]
+  ],
+  "events": [
+    [
+      "progress-state",
+      "detail 包含 state（run、pause、cancel、complete）及 value。进度演示不上传文件。"
+    ]
+  ],
+  "example": "<motion-progress-card duration=\"8400\"></motion-progress-card>"
+}

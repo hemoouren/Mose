@@ -1,0 +1,28 @@
+{
+  "title": "Glass Star",
+  "zh": "玻璃星旋钮",
+  "desc": "拖动蓝色玻璃星，观察折射高光随角度变化。",
+  "hint": "横向拖动旋转，轻点翻半圈",
+  "prompt": "用原生 JavaScript 和 Shadow DOM 实现独立组件 motion-glass-star。以透明背景的蓝色四角玻璃星为中心，周围绘制 60 道刻度、蓝色指示点和底部椭圆柔影。用 12 列 10 行、每格 320 像素的透明 WebP 序列图精灵表展示一整圈真实三维渲染。Canvas 每次只绘制当前格。横向拖动一倍组件宽度旋转 360°，通过 Pointer Capture 记录速度，释放后按惯性衰减。点击翻转 180°，左右键微调，Home 归零。支持 size、angle 属性，结束时抛出可冒泡的 spin-end 事件并带 angle。尊重减少动态效果设置，卸载时清除动画。",
+  "props": [
+    [
+      "angle",
+      "number",
+      "0",
+      "初始角度。省略时会在入场后自动翻半圈"
+    ],
+    [
+      "size",
+      "number",
+      "320",
+      "直径，80 至 410 像素，随容器收缩"
+    ]
+  ],
+  "events": [
+    [
+      "spin-end",
+      "交互结束，detail.angle 返回当前角度，步进 3°"
+    ]
+  ],
+  "example": "<motion-glass-star size=\"320\" angle=\"345\"></motion-glass-star>"
+}

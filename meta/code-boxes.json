@@ -1,0 +1,25 @@
+{
+  "title": "Code Boxes",
+  "zh": "验证码方格",
+  "group": "按钮与控件",
+  "origin": "BeUI",
+  "icon": "KeyRound",
+  "desc": "使用单个原生输入框接收验证码，逐格反馈输入进度。",
+  "hint": "点击方格后输入或粘贴数字，退格可修改",
+  "prompt": "开发独立的原生 Web Component <motion-code-boxes>，使用 Shadow DOM 隔离样式。六个浅灰圆角小格搭配当前格的浅色填充提示，已填入数字在浅灰绿色底上逐格入场。保留原生短信验证码自动填写、数字键盘与粘贴能力。过滤非数字，长度满足条件时只发一次完成事件，不联网。使用单个原生输入框接收验证码，逐格反馈输入进度。点击方格后输入或粘贴数字，退格可修改。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将length作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 code-complete 事件，detail.code 为填满后的数字字符串，实际验证交给宿主。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "length",
+      "number",
+      "6",
+      "验证码位数，4 到 8"
+    ]
+  ],
+  "events": [
+    [
+      "code-complete",
+      "detail.code 为填满后的数字字符串，实际验证交给宿主"
+    ]
+  ],
+  "example": "<motion-code-boxes length=\"6\"></motion-code-boxes>"
+}

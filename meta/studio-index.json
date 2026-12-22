@@ -1,0 +1,25 @@
+{
+  "title": "Studio Index",
+  "zh": "作品索引",
+  "desc": "作品目录与照片联动，拖动相纸可切换下一件作品。",
+  "hint": "悬停或选择项目，也可以左右滑动照片。",
+  "prompt": "编写独立的原生 Web Component <motion-studio-index>，使用开放 Shadow DOM，最大宽度 466px。用白色双栏作品索引，左侧三项编号和中等字重的大号项目名，右侧 4:5 时装摄影。上方显示工作室名称与当前编号。悬停、键盘聚焦或点击项目，深色文字与斜箭头联动。照片用 500ms 缓出切换，拖动实时跟随，抬手根据距离和速度翻页或回位。 使用 Inter Tight，保留系统字体回退。支持触屏、鼠标、键盘和窄屏，减少动态偏好下跳过位移动画。支持动态属性 studio，默认值 Forma Office。交互时派发可冒泡、可穿过 Shadow DOM 的 project-select 事件，detail 为 { index, title }，从 0 编号。字间距统一为 0。",
+  "props": [
+    [
+      "studio",
+      "string",
+      "Forma Office",
+      "工作室名称"
+    ]
+  ],
+  "events": [
+    [
+      "project-select",
+      "detail 为 { index, title }，从 0 编号"
+    ]
+  ],
+  "example": "<motion-studio-index studio=\"Forma Office\"></motion-studio-index>",
+  "group": "卡片与媒体",
+  "origin": "Cue Design",
+  "icon": "GalleryVertical"
+}

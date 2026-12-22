@@ -1,0 +1,25 @@
+{
+  "title": "Spine Shelf",
+  "zh": "书脊书架",
+  "group": "卡片与媒体",
+  "origin": "BeUI",
+  "icon": "LibraryBig",
+  "desc": "滑动翻阅五册摄影集，选中的书脊会旋转露出封面。",
+  "hint": "选择书脊、左右滑动或按方向键切换。",
+  "prompt": "编写独立的原生 Web Component <motion-spine-shelf>，使用开放 Shadow DOM，最大宽度 452px。以浅雾蓝、炭黑、米杏、珊瑚橙与淡粉的布面书脊，做出五册高度错落的摄影集。窄缝、压痕和书本底边有克制的接触阴影。封面以摄影作品满版出血和大字书名呈现。书脊宽度和封面透视角联动变化，展开用 580ms，合起时淡出。拖动时根据位移实时切换，松手预测惯性。 使用 Inter Tight，保留系统字体回退。支持触屏、鼠标、键盘和窄屏，减少动态偏好下跳过位移动画。支持动态属性 index，默认值 2。交互时派发可冒泡、可穿过 Shadow DOM 的 book-change 事件，detail.title 是当前书名，detail.index 为序号。字间距统一为 0。",
+  "props": [
+    [
+      "index",
+      "number",
+      "2",
+      "默认书本 0 至 4"
+    ]
+  ],
+  "events": [
+    [
+      "book-change",
+      "detail.title 是当前书名，detail.index 为序号"
+    ]
+  ],
+  "example": "<motion-spine-shelf index=\"2\"></motion-spine-shelf>"
+}

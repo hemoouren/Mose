@@ -1,0 +1,34 @@
+{
+  "title": "Filter Chip",
+  "zh": "筛选标签",
+  "desc": "筛选菜单与选中数量同步更新，支持一键清空。",
+  "hint": "点击 Filter 选择条件，点击右侧叉号清空。",
+  "prompt": "设计一个全圆角 白色筛选标签，左侧灰色三行过滤图标，中间中等字重标题与灰底数字圆标，右边分隔线和清除按钮。打开后让白色菜单从上边缘向下微微弹出。每行可切换选择，选中时右侧绘制炭黑底白色对勾，主按钮计数轻轻回弹。清空后隐藏数量和清除按钮，支持点击外部和 Escape 收起。展示文字一律当作纯文本处理。 用原生 JavaScript 实现独立组件 <motion-filter-chip>，样式封装在开放的 Shadow DOM。无需第三方依赖。兼容鼠标、触屏和键盘，为键盘焦点提供高对比度轮廓。用户设置 prefers-reduced-motion 时跳过动画。支持动态属性label（string，默认Filter，筛选按钮文案）、options（string，默认Photos,Audio,Video,Documents，用逗号分隔的选项）、selected（string，默认Photos,Audio，初始选中项，使用逗号分隔，传空字符串可清空）。派发可冒泡并穿过 Shadow DOM 的 CustomEvent，filter-change 表示筛选条件变化，detail 为 { selected, count }，selected 为字符串数组。 图标采用 Kubai Icons 的细线风格。如复用其 SVG 路径请保留所附 MIT 许可。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Filter",
+      "筛选按钮文案"
+    ],
+    [
+      "options",
+      "string",
+      "Photos,Audio,Video,Documents",
+      "用逗号分隔的选项"
+    ],
+    [
+      "selected",
+      "string",
+      "Photos,Audio",
+      "初始选中项，使用逗号分隔，传空字符串可清空"
+    ]
+  ],
+  "events": [
+    [
+      "filter-change",
+      "筛选条件变化，detail 为 { selected, count }，selected 为字符串数组"
+    ]
+  ],
+  "example": "<motion-filter-chip selected=\"Photos,Audio\"></motion-filter-chip>"
+}

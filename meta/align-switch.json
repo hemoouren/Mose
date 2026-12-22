@@ -1,0 +1,22 @@
+{
+  "title": "Align Switch",
+  "zh": "对齐切换",
+  "desc": "白色滑块随选择移动，落点带一点回弹。",
+  "hint": "点击图标、拖动滑块，或用方向键切换。",
+  "prompt": "实现一个宽 210px、高 56px、浅灰圆角底座的三段式对齐开关。三个图标各用三条交错长短的深色圆头线表示左、中、右对齐。白色圆角滑块带细边和一层极浅阴影，点击后在 360ms 内带轻微过冲地移动。拖动时滑块跟手，到边界停止，松开后吸附最近位置。按左右方向键循环切换，Home、End 直达两端。提供 radiogroup 语义和可移动的键盘焦点。 用原生 JavaScript 实现独立组件 <motion-align-switch>，样式封装在开放的 Shadow DOM。无需第三方依赖。兼容鼠标、触屏和键盘，为键盘焦点提供高对比度轮廓。用户设置 prefers-reduced-motion 时跳过动画。支持动态属性value（string，默认left，初始对齐，可选 left、center、right）。派发可冒泡并穿过 Shadow DOM 的 CustomEvent，align-change 表示对齐方式变化，detail 为 { value }。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "value",
+      "string",
+      "left",
+      "初始对齐，可选 left、center、right"
+    ]
+  ],
+  "events": [
+    [
+      "align-change",
+      "对齐方式变化，detail 为 { value }"
+    ]
+  ],
+  "example": "<motion-align-switch value=\"left\"></motion-align-switch>"
+}

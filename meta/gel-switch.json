@@ -1,0 +1,25 @@
+{
+  "title": "Gel Switch",
+  "zh": "昼夜果冻开关",
+  "group": "按钮与控件",
+  "origin": "EasyUI",
+  "icon": "ToggleRight",
+  "desc": "拨动玻璃滑块，在湖景与暮色雪峰之间切换。",
+  "hint": "点击开关或按空格切换昼夜",
+  "prompt": "开发独立的原生 Web Component <motion-gel-switch>，使用 Shadow DOM 隔离样式。绘制大尺寸果冻质感的圆角胶囊，湖光与暮色雪峰两张实拍照片随开关移动交叉淡变，夜景叠暗色遮罩，确保玻璃滑块上的图标清晰。明亮的太阳和月亮在滑块内旋转过渡。使用 switch 语义传达选中状态。一拨切换湖景与暮色雪峰，玻璃滑块在惯性下短暂拉长。点击开关或按空格切换昼夜。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将night作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 sky-change 事件，detail.night 为夜间布尔值。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "night",
+      "string",
+      "false",
+      "true 表示夜间"
+    ]
+  ],
+  "events": [
+    [
+      "sky-change",
+      "detail.night 为夜间布尔值"
+    ]
+  ],
+  "example": "<motion-gel-switch night=\"false\"></motion-gel-switch>"
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Dither Sunset",
+  "zh": "抖动黄昏",
+  "desc": "像素日落的倒影被风吹碎在湖面上。",
+  "hint": "移动太阳改变水面倒影",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 制作 <motion-dither-sunset>。创作复古掌机画质的落日插画。使用 240 × 150 的离屏缓冲与四阶 Bayer 有序抖动，在深蓝、绛紫、粉橙、黄白五阶色板中量化天空和湖面，加入被正弦波与行噪声打散的镜像日光。禁用平滑缩放。在 720 × 450 的设计坐标内绘制，按容器等比例缩放，自适应高像素密度屏。移动太阳改变水面倒影。支持方向键微调。切出视口或隐藏页面时暂停帧循环，卸载时清理，减少动态效果模式下默认静止。不使用外部网络资源。展示区无额外播放按钮，点击只调整画面焦点。宿主可通过 playing 属性控制动画。",
+  "props": [
+    [
+      "speed",
+      "number",
+      "1",
+      "自动动画的速度倍数，范围 0.1 到 3"
+    ],
+    [
+      "playing",
+      "boolean",
+      "true",
+      "初始是否播放，设为 false 后仍可用指针调整"
+    ]
+  ],
+  "events": [
+    [
+      "focus-change",
+      "拖动或按方向键时，detail.x 和 detail.y 为归一化坐标，范围 0 到 1"
+    ],
+    [
+      "play-change",
+      "宿主修改 playing 时，detail.playing 表示当前动画开关状态"
+    ]
+  ],
+  "example": "<motion-dither-sunset speed=\"1\"></motion-dither-sunset>",
+  "origin": "Grainient",
+  "group": "视觉背景",
+  "icon": "Sunset"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Season Split",
+  "zh": "晨昏对照",
+  "group": "卡片与媒体",
+  "origin": "BeUI",
+  "icon": "Columns2",
+  "desc": "沿山脊拖动分界线，对比同一张雪山照片的两种光色。",
+  "hint": "拖动或点按画面，双击居中，方向键微调。",
+  "prompt": "编写独立的原生 Web Component <motion-season-split>，使用开放 Shadow DOM，最大宽度 540px。全幅 1.52:1 雪山照片，保留真实雪地纹理。同张照片左侧雾蓝暮色、右侧暖杏晨光，裁剪严格对齐。让逐渐消隐的标签避开白色分界与圆形双箭头手柄。点击目标时使用 330ms 四次缓出；拖动时保留手指与手柄的相对偏移且实时跟随，支持触屏纵向滚动、双击居中和原生滑块语义。 使用 Inter Tight，保留系统字体回退。支持触屏、鼠标、键盘和窄屏，减少动态偏好下跳过位移动画。支持动态属性 split，默认值 46。交互时派发可冒泡、可穿过 Shadow DOM 的 split-change 事件，detail.split 为当前百分比。字间距统一为 0。",
+  "props": [
+    [
+      "split",
+      "number",
+      "46",
+      "蓝调区域百分比"
+    ]
+  ],
+  "events": [
+    [
+      "split-change",
+      "detail.split 为当前百分比"
+    ]
+  ],
+  "example": "<motion-season-split split=\"46\"></motion-season-split>"
+}

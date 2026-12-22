@@ -1,0 +1,31 @@
+{
+  "title": "Page Rail",
+  "zh": "滑轨分页",
+  "group": "按钮与控件",
+  "origin": "EasyUI",
+  "icon": "GalleryHorizontal",
+  "desc": "连续五页随当前页滚动，橙色底片追随选项。",
+  "hint": "点按页码或用左右键翻页",
+  "prompt": "开发独立的原生 Web Component <motion-page-rail>，使用 Shadow DOM 隔离样式。暖白色胶囊中放置两端翻页箭头，中央动态窗口显示相邻页码。背景圆点用 translateX 弹性滑行，接近边界自动冻结窗口并禁用越界箭头。连续五页随当前页滚动，带白色内发光的橙色底片追随选项。点按页码或用左右键翻页。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将pages、current作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 page-change 事件，detail.page 为当前页，起点为 1。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "pages",
+      "number",
+      "12",
+      "总页数"
+    ],
+    [
+      "current",
+      "number",
+      "2",
+      "起始页"
+    ]
+  ],
+  "events": [
+    [
+      "page-change",
+      "detail.page 为当前页，起点为 1"
+    ]
+  ],
+  "example": "<motion-page-rail pages=\"12\" current=\"2\"></motion-page-rail>"
+}

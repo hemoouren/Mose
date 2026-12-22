@@ -1,0 +1,15 @@
+node_modules/
+dist/
+private/
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+*.log
+.DS_Store
+*.zip
+playwright-report/
+test-results/

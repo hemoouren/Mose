@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
+const input=path.join(root,'docs');
+const index=fs.readFileSync(path.join(input,'index.html'),'utf8');
+const boards=fs.readFileSync(path.join(input,'Motion-Kit-Boards.html'),'utf8');
+const code=`const index=${JSON.stringify(index)},boards=${JSON.stringify(boards)};\nexport default {async fetch(request){const url=new URL(request.url);if(request.method!=='GET')return new Response('Method not allowed',{status:405});if(url.pathname==='/api/mose-identity')return Response.json({site:'mose',authenticated:!!request.headers.get('oai-authenticated-user-id'),email:request.headers.get('oai-authenticated-user-email')||null},{headers:{'Cache-Control':'no-store'}});if(url.pathname!=='/'&&url.pathname!=='/index.html'&&url.pathname!=='/Motion-Kit-Boards.html')return new Response('Not found',{status:404});return new Response(url.pathname==='/Motion-Kit-Boards.html'?boards:index,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'}})}};\n`;
+fs.mkdirSync(path.join(root,'dist/server'),{recursive:true});fs.mkdirSync(path.join(root,'dist/.openai'),{recursive:true});
+fs.writeFileSync(path.join(root,'dist/server/index.js'),code);
+fs.copyFileSync(path.join(root,'.openai/hosting.json'),path.join(root,'dist/.openai/hosting.json'));

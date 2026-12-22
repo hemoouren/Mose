@@ -1,0 +1,25 @@
+{
+  "title": "Film Tickets",
+  "zh": "影院选座",
+  "desc": "电影院座位带有占用状态与动态票价合计。",
+  "hint": "选择多个座位，再点击已选座取消。",
+  "prompt": "炭黑影院选座器，顶部低亮暖白银幕弧光映在五排座位上。灰色空座用圆角和靠背阴影，已占座位暗化，用户点选后变成明亮的珊瑚红色，底部同步显示票数和合计。电影院座位带有占用状态与动态票价合计。选择多个座位，再点击已选座取消。以原生 JavaScript 创建独立的 <motion-film-tickets> 自定义元素，开放 Shadow DOM 封装样式，无第三方依赖，默认宽 370px 并响应窄容器。支持指针、触摸和键盘操作，尊重 prefers-reduced-motion。可配置属性为 price（number，默认 12，单张票价（美元，1–999）），运行时属性更新后重绘。派发可冒泡、可穿过 Shadow DOM 的 seats-change 自定义事件，detail 为 { seats, total }。 数字采用等宽数字特性，只对变化位做轻量错峰滚入，连点时采用最后一次输入，减少动效时直接更新。字间距统一为 0。",
+  "props": [
+    [
+      "price",
+      "number",
+      "12",
+      "单张票价（美元，1–999）"
+    ]
+  ],
+  "events": [
+    [
+      "seats-change",
+      "detail 为 { seats, total }"
+    ]
+  ],
+  "example": "<motion-film-tickets price=\"12\"></motion-film-tickets>",
+  "group": "工具与面板",
+  "origin": "PinUI",
+  "icon": "Armchair"
+}

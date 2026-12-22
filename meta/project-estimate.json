@@ -1,0 +1,25 @@
+{
+  "title": "Project Estimate",
+  "zh": "项目估算",
+  "desc": "组合工作范围，按投入天数估算预算。",
+  "hint": "勾选或移除服务项目。",
+  "prompt": "黑色报价面板，珊瑚橙、柔金与青绿色的三色圆环分段表示投入天数占比，中央显示总天数，右侧突出预算。下方列表勾选服务切换报价，单价来自属性。组合工作范围，按投入天数估算预算。勾选或移除服务项目。以原生 JavaScript 创建独立的 <motion-project-estimate> 自定义元素，开放 Shadow DOM 封装样式，无第三方依赖，默认宽 370px 并响应窄容器。支持指针、触摸和键盘操作，尊重 prefers-reduced-motion。可配置属性为 daily（number，默认 450，日费美元 1–9999），运行时属性更新后重绘。派发可冒泡、可穿过 Shadow DOM 的 estimate-change 自定义事件，detail 为 { services, days, budget }。 数字采用等宽数字特性，只对变化位做轻量错峰滚入，连点时采用最后一次输入，减少动效时直接更新。字间距统一为 0。",
+  "props": [
+    [
+      "daily",
+      "number",
+      "450",
+      "日费美元 1–9999"
+    ]
+  ],
+  "events": [
+    [
+      "estimate-change",
+      "detail 为 { services, days, budget }"
+    ]
+  ],
+  "example": "<motion-project-estimate daily=\"450\"></motion-project-estimate>",
+  "group": "工具与面板",
+  "origin": "Cue Design",
+  "icon": "ChartNoAxesCombined"
+}

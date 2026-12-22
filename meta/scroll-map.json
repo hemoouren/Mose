@@ -1,0 +1,25 @@
+{
+  "title": "Scroll Map",
+  "zh": "阅读缩略图",
+  "group": "工具与面板",
+  "origin": "Skecher UI",
+  "icon": "PanelRight",
+  "desc": "正文右侧生成缩略文本地图，拖动高亮区可快速定位。",
+  "hint": "滚动正文，或按住右侧缩略图拖动",
+  "prompt": "开发独立的原生 Web Component <motion-scroll-map>，使用 Shadow DOM 隔离样式。设计一张黑白阅读器，右侧细窄的文档缩略图依据段落实际高度生成短横线。低饱和橄榄绿半透明视口框标出当前可见段落。原生滚动、拖动和键盘导航同步百分比，窗口缩放后重新计算。正文右侧生成缩略文本地图，拖动高亮区可快速定位。滚动正文，或按住右侧缩略图拖动。界面文案用系统无衬线字体，常规字重 400，标题字重 500，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将title作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 reading-progress 事件，detail.progress 为 0 至 100 的阅读百分比。字间距统一为 0。",
+  "props": [
+    [
+      "title",
+      "string",
+      "Notes on space",
+      "文章标题"
+    ]
+  ],
+  "events": [
+    [
+      "reading-progress",
+      "detail.progress 为 0 至 100 的阅读百分比"
+    ]
+  ],
+  "example": "<motion-scroll-map title=\"Notes on space\"></motion-scroll-map>"
+}

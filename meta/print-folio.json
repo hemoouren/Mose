@@ -1,0 +1,41 @@
+{
+  "title": "Print Folio",
+  "zh": "植物图鉴",
+  "desc": "移动指针，让立体花朵朝你转动。双层花瓣随手势舒展，花蕊和叶片的光影也随之变化。",
+  "hint": "移动指针或按方向键，让花朵转向、开合",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 实现 <motion-print-folio>。画布比例为 720 × 450，适配容器与高像素密度屏。在浅灰白细颗粒纸面上，左侧只放一行垂直居中的 #333 衬线标题 Flora，右侧用三维参数曲面生成有厚度的 12 片外层橘红花瓣、9 片内层花瓣、金色螺旋排列的 96 颗花蕊、两片有折痕的叶子和弧形茎。通过离屏深度缓冲、法线照明、高光和接触阴影表现花瓣之间的遮挡。指针横向移动控制转头，纵向移动控制俯仰和开合，花蕊与花瓣有可见视差。空闲时轻微呼吸，支持触摸拖动、方向键微调、label 文案、speed 倍速、playing 开关，分发 focus-change 和 play-change 事件。画面中不添加页眉、页脚、图例、分隔线或播放按钮。离开视口或切换标签页时停止刷新，卸载时清理资源，在减少动态效果模式下默认静止。无需网络或外部依赖。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Flora",
+      "主文字，建议不超过 5 个字符"
+    ],
+    [
+      "speed",
+      "number",
+      "1",
+      "自动动画的速度倍数，范围 0.1 到 3"
+    ],
+    [
+      "playing",
+      "boolean",
+      "true",
+      "初始是否播放，设为 false 后仍可用指针调整"
+    ]
+  ],
+  "events": [
+    [
+      "focus-change",
+      "拖动或按方向键时，detail.x 和 detail.y 为归一化坐标，范围 0 到 1"
+    ],
+    [
+      "play-change",
+      "宿主修改 playing 时，detail.playing 表示当前动画开关状态"
+    ]
+  ],
+  "example": "<motion-print-folio label=\"Flora\" speed=\"1\"></motion-print-folio>",
+  "origin": "Unslop",
+  "group": "文字与排版",
+  "icon": "BookOpen"
+}

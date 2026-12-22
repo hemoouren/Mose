@@ -1,0 +1,25 @@
+{
+  "title": "Issue Stack",
+  "zh": "工单分诊",
+  "group": "工具与面板",
+  "origin": "Skecher UI",
+  "icon": "Layers3",
+  "desc": "三张待处理工单按优先级排列，决定保留或归档。",
+  "hint": "点按保留或归档处理栈顶工单，支持撤销",
+  "prompt": "开发独立的原生 Web Component <motion-issue-stack>，使用 Shadow DOM 隔离样式。构造三张轻微旋转的米白色项目卡，顶部有工单编号和优先级标签，底部固定操作条。选择不同去向时卡片朝两侧滑出，余下卡片弹到前方。操作历史支持逐条撤销。三张待处理工单按优先级排列，决定保留或归档。点按保留或归档处理栈顶工单，支持撤销。界面文案用系统无衬线字体，常规字重 400，标题字重 500，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将project作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 issue-action 事件，detail.id 是工单编号，detail.action 对应 keep、archive 或 undo。字间距统一为 0。",
+  "props": [
+    [
+      "project",
+      "string",
+      "MK",
+      "工单前缀"
+    ]
+  ],
+  "events": [
+    [
+      "issue-action",
+      "detail.id 是工单编号，detail.action 对应 keep、archive 或 undo"
+    ]
+  ],
+  "example": "<motion-issue-stack project=\"MK\"></motion-issue-stack>"
+}

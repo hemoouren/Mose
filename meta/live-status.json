@@ -1,0 +1,28 @@
+{
+  "title": "Live Status",
+  "zh": "在线状态",
+  "desc": "状态色、呼吸光点和文案一起变化。",
+  "hint": "点击标签，在在线、离开、忙碌和离线间循环切换。",
+  "prompt": "设计一个全圆角、高 56px 的在线状态按钮。起始为薄荷绿底、左侧直径 9px 绿色小圆点和 Online 文案。以柔和的渐透明同心圆模拟呼吸，一轮约 1.8 秒。点击后在薄荷绿、橙黄、绯红和浅灰四组配色之间循环，对应 Online、Away、Busy、Offline。切换时文字由下向上轻弹，背景色平滑过渡，离线时禁用呼吸。 用原生 JavaScript 实现独立组件 <motion-live-status>，样式封装在开放的 Shadow DOM。无需第三方依赖。兼容鼠标、触屏和键盘，为键盘焦点提供高对比度轮廓。用户设置 prefers-reduced-motion 时跳过动画。支持动态属性value（string，默认online，初始状态，可选 online、away、busy、offline）、pulse（boolean，默认true，启用呼吸动画）。派发可冒泡并穿过 Shadow DOM 的 CustomEvent，presence-change 表示更改在线状态，detail 为 { value, label }。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "value",
+      "string",
+      "online",
+      "初始状态，可选 online、away、busy、offline"
+    ],
+    [
+      "pulse",
+      "boolean",
+      "true",
+      "启用呼吸动画"
+    ]
+  ],
+  "events": [
+    [
+      "presence-change",
+      "更改在线状态，detail 为 { value, label }"
+    ]
+  ],
+  "example": "<motion-live-status value=\"online\"></motion-live-status>"
+}

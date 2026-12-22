@@ -1,0 +1,25 @@
+{
+  "title": "Sky Forecast",
+  "zh": "分时天空",
+  "desc": "沿海岸拖动，观察一天中光线与气温的变化。",
+  "hint": "拖动照片，或点击下方时刻。",
+  "prompt": "开发一个可直接使用的原生 Web Component <motion-sky-forecast>。开放式 Shadow DOM 封装，宽度自适应，使用 Inter Tight 字体，保留系统无衬线回退。一个以海边真实风景为主体的白色分时天气组件。上方使用内嵌 coast.webp 照片，深色左侧光影保证白字清晰，显示城市、温度和简短天气。四个时段通过细腻摄影调色、日落侧光和镜头视差表现光照变化。白色底栏的时刻按钮分别有天气图标，选择后浅灰蓝色圆角滑块平滑跟随。用户拖动整张卡即可按水平方向承接四种时间，温度数字沿拖动方向轻微渐入。不要使用外部天气服务。支持键盘、指针和触控，遵循减少动态偏好。城市名通过 city 属性设置，默认为 San Francisco。触发冒泡且可穿过 Shadow DOM 的 hour-select 事件，detail 为 { city, hour, celsius }。字间距统一为 0。",
+  "props": [
+    [
+      "city",
+      "string",
+      "San Francisco",
+      "城市名"
+    ]
+  ],
+  "events": [
+    [
+      "hour-select",
+      "detail 为 { city, hour, celsius }"
+    ]
+  ],
+  "example": "<motion-sky-forecast city=\"Amalfi\"></motion-sky-forecast>",
+  "group": "卡片与媒体",
+  "origin": "PinUI",
+  "icon": "CloudSun"
+}

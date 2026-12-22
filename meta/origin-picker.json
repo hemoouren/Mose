@@ -1,0 +1,25 @@
+{
+  "title": "Origin Picker",
+  "zh": "变换锚点",
+  "group": "按钮与控件",
+  "origin": "EasyUI",
+  "icon": "Grid3X3",
+  "desc": "在九宫格指定缩放原点，卡片立即从该位置展开。",
+  "hint": "点击任一圆点或用方向键移动锚点",
+  "prompt": "开发独立的原生 Web Component <motion-origin-picker>，使用 Shadow DOM 隔离样式。左侧精排九宫格按钮，右侧以薰衣草底上紫色同心圆和白色星芒演示 transform-origin。格点选中态使用石墨黑，未选中为浅灰。选中时以实际百分比设置原点，模拟从角落展开的弹性效果。在九宫格指定缩放原点，卡片立即从该位置展开。点击任一圆点或用方向键移动锚点。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将origin作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 origin-change 事件，detail.index 是序号，detail.origin 是 CSS 原点。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "origin",
+      "number",
+      "4",
+      "从左上角起按行编号 0 到 8"
+    ]
+  ],
+  "events": [
+    [
+      "origin-change",
+      "detail.index 是序号，detail.origin 是 CSS 原点"
+    ]
+  ],
+  "example": "<motion-origin-picker origin=\"4\"></motion-origin-picker>"
+}

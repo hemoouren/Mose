@@ -1,0 +1,25 @@
+{
+  "title": "Vinyl Shelf",
+  "zh": "黑胶唱架",
+  "desc": "抽出带环形压纹的黑胶，封套与唱片沿相反方向滑动。",
+  "hint": "向左收回，向右抽出。点缩略图换封套。",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 实现可独立引入的 <motion-vinyl-shelf>。白色唱片收藏卡，摄影封套带压线、边缘反光，唱片有细密环形纹路、纸质唱标、曲目间隔和随指针转动的定向高光。拖动时两个物体反向滑动，松手后根据即时速度决定收回或抽出。下方三张圆形封面可切换唱片，使用位移和小圆点标记选中。使用方向键收放，切换派发 record-change。界面字距固定为 0，布局间距使用 2px 网格，支持触摸、键盘和减少动态效果模式。组件卸载时释放观察器与动画帧。",
+  "props": [
+    [
+      "artist",
+      "string",
+      "Loose Forms",
+      "艺术家"
+    ]
+  ],
+  "events": [
+    [
+      "record-change",
+      "detail 为 { artist, sleeve, open }，封套从 1 编号"
+    ]
+  ],
+  "example": "<motion-vinyl-shelf artist=\"Loose Forms\"></motion-vinyl-shelf>",
+  "group": "动效与交互",
+  "origin": "Cue Design",
+  "icon": "Disc3"
+}

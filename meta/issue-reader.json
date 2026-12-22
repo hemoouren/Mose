@@ -1,0 +1,25 @@
+{
+  "title": "Issue Reader",
+  "zh": "杂志翻页",
+  "desc": "在双栏电子刊物中翻页，阅读进度同步前进。",
+  "hint": "左右滑动、点箭头或聚焦后用方向键翻页。",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 实现可独立引入的 <motion-issue-reader>。在白色双栏版面左侧放置 4:5 人像摄影，右侧居中排列标题与时间地点，不展示顶部刊名栏和数字页码。底部保留黑白箭头与黑色细进度线。默认宽度 430px，响应容器大小。左右滑动时让照片绕翻页方向的边缘转动，松手后依据速度与距离翻页或回弹。标题与地点错峰淡入，进度线缓动。支持按钮和方向键操作，遵循减少动态效果偏好。issue 属性用于无障碍刊名和事件数据，默认 Portrait Studies。派发可冒泡并穿过 Shadow DOM 的 page-change 事件，detail 为 { issue, page }，page 从 1 开始。",
+  "props": [
+    [
+      "issue",
+      "string",
+      "Portrait Studies",
+      "无障碍刊名及事件标识"
+    ]
+  ],
+  "events": [
+    [
+      "page-change",
+      "detail 为 { issue, page }，page 从 1 开始"
+    ]
+  ],
+  "example": "<motion-issue-reader issue=\"Portrait Studies\"></motion-issue-reader>",
+  "group": "文字与排版",
+  "origin": "Cue Design",
+  "icon": "BookOpen"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "File Pocket",
+  "zh": "旅行文件箱",
+  "desc": "拉开双扣，翻起皮质箱盖，从旅行箱里挑出一张风景照。",
+  "hint": "点箱盖或提手打开，选择照片，按 Esc 或再点提手合上。",
+  "prompt": "创建独立的原生 <motion-file-pocket> Web Component，开放 Shadow DOM，无依赖。使用透明背景、零字距和 Inter Tight 字体，默认宽 320px，窄容器等比缩小。以起伏皮纹、滚边缝线、琥珀棕色皮革侧壁、银色双扣和包胶提手塑造一只圆角手提箱。用手绘旅行贴纸点缀箱盖，呈现微翘纸角与柔和高光。指针靠近时轻轻抬盖，按下后两枚卡扣先后弹开，箱体后退，顶边作为铰链翻开箱盖，露出深色绒面内衬。Lake.jpg、Peak.jpg 和 Shore.jpg 三张相片依次从箱内旋出。白边相片使用湖泊、山峰和海岸的真实风景摄影，照片区域用 object-fit:cover 等比裁切，禁用原生图片拖拽。选中的卡片抬起，箱下标题随之切换。点提手或按 Esc 反向收回相片，关盖，双扣归位。支持鼠标、触摸、Tab、回车和减少动态效果。更新 folder 属性时更改标题。派发可冒泡、穿越 Shadow DOM 的 pocket-change 事件，detail 为 { open, file }，file 取文件标题或 null。",
+  "props": [
+    [
+      "folder",
+      "string",
+      "Studio files",
+      "文件夹名称"
+    ]
+  ],
+  "events": [
+    [
+      "pocket-change",
+      "detail 为 { open, file }，file 是文件标题或 null"
+    ]
+  ],
+  "example": "<motion-file-pocket folder=\"Studio files\"></motion-file-pocket>",
+  "group": "动效与交互",
+  "origin": "PinUI",
+  "icon": "Briefcase"
+}

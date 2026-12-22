@@ -1,0 +1,38 @@
+{
+  "title": "Photo Deck",
+  "zh": "层叠相册",
+  "desc": "人像照片沿弧线滑动，收藏时一颗爱心和一圈彩纸从卡片中央弹出。",
+  "hint": "左右拖动照片，点爱心收藏",
+  "prompt": "制作 motion-photo-deck 原生 Web Component。三幅 4:3 时尚人像以大圆角无投影的卡片排列。中央照片放大，邻图缩小至 88%、倾斜约 8°，在 540px 画布边缘裁切邻图。左上角显示半透明页码，底部不透明度 54% 的白色磨砂浮条上移渐入，带中等字重的标题、浅灰相册名和线条爱心。支持横向手势、键盘箭头、分页胶囊与前后按钮。上、下一张按钮使用相同的 40px 浅灰圆底和深色箭头，复用悬停、按压和禁用状态，只有到达端点时对应按钮变淡。松手时根据最近速度向前预测 95ms，越过 14% 宽度即翻页，边界时拖拽阻尼逐渐增加。每张照片单独记忆收藏状态，收藏时跳出珊瑚色心形与彩纸。支持 album、index、images，派发 photo-change 与 like-change。使用 Shadow DOM，适配窄屏和减少动态效果。字间距统一为 0。",
+  "props": [
+    [
+      "album",
+      "string",
+      "Portraits",
+      "相册名"
+    ],
+    [
+      "index",
+      "number",
+      "0",
+      "从 0 起算的起始页"
+    ],
+    [
+      "images",
+      "JSON",
+      "内置人像",
+      "2 至 6 个 {src, title} 对象组成的 JSON 数组"
+    ]
+  ],
+  "events": [
+    [
+      "photo-change",
+      "detail.index 为当前页，从 0 起算"
+    ],
+    [
+      "like-change",
+      "detail.index 为照片序号，detail.liked 为收藏状态"
+    ]
+  ],
+  "example": "<motion-photo-deck album=\"Portraits\" index=\"1\"></motion-photo-deck>"
+}

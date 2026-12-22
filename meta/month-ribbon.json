@@ -1,0 +1,25 @@
+{
+  "title": "Month Ribbon",
+  "zh": "日历翻页",
+  "desc": "在完整月历中选择日期，翻月自动保留有效日。",
+  "hint": "点击左右箭头翻月，再选择日期。",
+  "prompt": "极简白色日历，浅灰色星期缩写，日号为七列等宽按钮，选中后鲜绿色微内凹圆底与黑色数字，切月时月份和日历以相反方向轻移渐显，点击的日期轻微回弹。在完整月历中选择日期，翻月自动保留有效日。点击左右箭头翻月，再选择日期。以原生 JavaScript 创建独立的 <motion-month-ribbon> 自定义元素，开放 Shadow DOM 封装样式，无第三方依赖，默认宽 345px 并响应窄容器。支持指针、触摸和键盘操作，尊重 prefers-reduced-motion。可配置属性为 date（string，默认 2026-04-16，起始日期 YYYY-MM-DD），运行时属性更新后重绘。派发可冒泡、可穿过 Shadow DOM 的 date-change 自定义事件，detail.date 为本地日期 YYYY-MM-DD。 常规标签 450 字重，辅助文字色约 68% 不透明度。面板仅用极浅描边分层，交互状态变化在 180–320ms 内缓出。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "date",
+      "string",
+      "2026-04-16",
+      "起始日期 YYYY-MM-DD"
+    ]
+  ],
+  "events": [
+    [
+      "date-change",
+      "detail.date 为本地日期 YYYY-MM-DD"
+    ]
+  ],
+  "example": "<motion-month-ribbon date=\"2026-04-16\"></motion-month-ribbon>",
+  "group": "按钮与控件",
+  "origin": "PinUI",
+  "icon": "Calendar"
+}

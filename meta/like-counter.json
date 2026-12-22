@@ -1,0 +1,28 @@
+{
+  "title": "Like Counter",
+  "zh": "动态点赞",
+  "desc": "爱心弹跳，数字随点赞状态上下滚动。",
+  "hint": "点击爱心点赞，再次点击取消。",
+  "prompt": "制作一个小巧白底点赞胶囊，高 56px，全圆角，深灰描边爱心与等宽数字并排。点击时爱心先缩至 80% 再弹到 118%，变为覆盆子红实心，底色渐变为浅粉，释放 10 枚红粉橘黄的小纸屑。数值增加时新数字从下往上移动，取消时方向反转，快速连点仍能保证计数正确。使用原生 button 和 aria-pressed，文字前后数字不能重叠。 用原生 JavaScript 实现独立组件 <motion-like-counter>，样式封装在开放的 Shadow DOM。无需第三方依赖。兼容鼠标、触屏和键盘，为键盘焦点提供高对比度轮廓。用户设置 prefers-reduced-motion 时跳过动画。支持动态属性count（number，默认23，初始可见点赞总数，包含已有的点赞）、liked（boolean，默认false，初始是否已点赞）。派发可冒泡并穿过 Shadow DOM 的 CustomEvent，like-change 表示点赞状态变化，detail 为 { count, liked }。 图标采用 Kubai Icons 的细线风格。如复用其 SVG 路径请保留所附 MIT 许可。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "count",
+      "number",
+      "23",
+      "初始可见点赞总数，包含已有的点赞"
+    ],
+    [
+      "liked",
+      "boolean",
+      "false",
+      "初始是否已点赞"
+    ]
+  ],
+  "events": [
+    [
+      "like-change",
+      "点赞状态变化，detail 为 { count, liked }"
+    ]
+  ],
+  "example": "<motion-like-counter count=\"23\"></motion-like-counter>"
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Task Card",
+  "zh": "折叠任务卡片",
+  "desc": "勾选任务时进度条同步推进，完成整组任务会触发一次彩纸庆祝。",
+  "hint": "勾选剩余任务，或点击分组标题展开清单。",
+  "prompt": "设计一组宽 364px 的日程清单，三个白色圆角分组用极淡灰线区分。Today 左侧放赭橙色清单图标，中等字重标题配浅灰计数胶囊。下方为灰色说明、4px 进度条和三行任务，右侧放26px 圆形摄影头像。勾选时深色方框轻微回弹，对勾逐笔绘制，删除线从左向右展开，计数文字上移渐入。勾选后已完成项滑到最下方，其余项在原位补齐，取消完成时恢复原始顺序，支持快速连续勾选。全部完成时进度条和计数变绿，并散开少量彩纸。Upcoming 与 Completed 可展开切换，三组以手风琴方式交替显示。 用原生 JavaScript 实现独立 Web Component <motion-task-card>，样式封装在开放的 Shadow DOM 内，无需第三方依赖。支持键盘、触屏和鼠标，兼容 prefers-reduced-motion，窄屏自动适配。可配置属性为 heading（string，默认 Today，今日分组标题）、tasks（JSON，默认 内置三项，任务名称的 JSON 字符串数组，最多 20 个）、checked（number，默认 1，初始完成的前几项）。交互时派发可冒泡并穿过 Shadow DOM 的 CustomEvent，task-change 表示勾选变化，detail 为 { index, label, checked, completed, total }，index 从 0 开始，group-change 表示切换分组，detail.group 取 today、upcoming、completed 或 null。字间距统一为 0。",
+  "props": [
+    [
+      "heading",
+      "string",
+      "Today",
+      "今日分组标题"
+    ],
+    [
+      "tasks",
+      "JSON",
+      "内置三项",
+      "任务名称的 JSON 字符串数组，最多 20 个"
+    ],
+    [
+      "checked",
+      "number",
+      "1",
+      "初始完成的前几项"
+    ]
+  ],
+  "events": [
+    [
+      "task-change",
+      "勾选变化，detail 为 { index, label, checked, completed, total }，index 从 0 开始"
+    ],
+    [
+      "group-change",
+      "切换分组，detail.group 取 today、upcoming、completed 或 null"
+    ]
+  ],
+  "example": "<motion-task-card heading=\"Today\" checked=\"1\"></motion-task-card>"
+}

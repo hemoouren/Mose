@@ -1,0 +1,36 @@
+{
+  "title": "Drop Zone",
+  "zh": "拖拽导入",
+  "desc": "把照片拖进虚线框，扇形卡片会收拢成一条可取消的导入进度条。",
+  "hint": "向下拖动照片，或点击虚线框选择本地图片",
+  "prompt": "创建原生 Web Component motion-drop-zone。三张带细白边的时尚人像照片按照 4:5 的竖幅比例扇形展开，外侧旋转 13 度，悬停展开，中心照片略微浮起。下方白底虚线投放区放置细线云朵图标与中等字重的标签。用 Pointer Events 捕获手势，拖动中照片收拢，进入目标后快速缩小并点亮炭黑投放区。松开后将图片平滑送入进度卡内的缩略图位置。支持点击示例、键盘、触控、本地文件选择和系统拖放。按 limit 和 16 MB 单文件上限校验后用 object URL 本地解码。5px 实色进度条跟随模拟进度，等待解码后再完成。成功标题与绿点轻盈滑入。支持取消、错误反馈和重选。派发 photos-ready 事件给宿主，断开时释放 URL。使用 Shadow DOM 并适配减少动态效果。字间距统一为 0。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Drop to import",
+      "虚线框按钮文本"
+    ],
+    [
+      "limit",
+      "number",
+      "6",
+      "单次可选 1 到 12 张本地图片，每张不超过 16 MB"
+    ]
+  ],
+  "events": [
+    [
+      "photos-ready",
+      "detail.files 是 File 数组，detail.count 是图片数。示例图片使用 detail.demo = true 和空文件数组。只在本地解码，进度为动画演示，服务端上传由宿主处理。"
+    ],
+    [
+      "import-cancel",
+      "取消本次导入，detail 为空对象"
+    ],
+    [
+      "import-error",
+      "detail.reason 为图片校验或解码错误信息"
+    ]
+  ],
+  "example": "<motion-drop-zone label=\"Drop to import\" limit=\"6\"></motion-drop-zone>"
+}

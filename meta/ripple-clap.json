@@ -1,0 +1,25 @@
+{
+  "title": "Ripple Clap",
+  "zh": "击掌涟漪",
+  "group": "动效与交互",
+  "origin": "BeUI",
+  "icon": "Hand",
+  "desc": "每次点赞都从掌心弹出一圈短线和彩色气泡。",
+  "hint": "点按掌印或按回车，连续点赞",
+  "prompt": "开发独立的原生 Web Component <motion-ripple-clap>，使用 Shadow DOM 隔离样式。用柠黄胶囊按钮搭配手掌线稿与等宽数字。点击时重新触发旋转挤压，在独立粒子上按极坐标发射环形短线，不堆积 DOM 节点。计数读数同步向上翻动。每次点赞都从掌心弹出一圈短线和彩色气泡。点按掌印或按回车，连续点赞。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将count作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 clap 事件，detail.count 为累计反馈数。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "count",
+      "number",
+      "128",
+      "起始点赞数"
+    ]
+  ],
+  "events": [
+    [
+      "clap",
+      "detail.count 为累计反馈数"
+    ]
+  ],
+  "example": "<motion-ripple-clap count=\"128\"></motion-ripple-clap>"
+}

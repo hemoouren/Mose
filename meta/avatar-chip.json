@@ -1,0 +1,34 @@
+{
+  "title": "Avatar Chip",
+  "zh": "成员标签",
+  "desc": "移除成员后，标签会收成一个可撤销的添加按钮。",
+  "hint": "点击叉号移除成员，点击加号恢复。",
+  "prompt": "实现一个可移除的白色成员标签。默认使用杂志感的真人风格金发头像，面部居中，可用图片链接替换。文字用 17px 中等字重黑体，超长显示省略号。右侧提供灰色叉号。点击后头像缩小，姓名向左淡出，卡片宽度平滑收起成添加按钮。再次点击恢复原标签，按钮焦点需保留，名称和辅助标签同步变化。 用原生 JavaScript 实现独立组件 <motion-avatar-chip>，样式封装在开放的 Shadow DOM。无需第三方依赖。兼容鼠标、触屏和键盘，为键盘焦点提供高对比度轮廓。用户设置 prefers-reduced-motion 时跳过动画。支持动态属性name（string，默认Ella M.，成员姓名）、src（string，默认空，可选头像图片地址，加载失败时显示内置头像）、removed（boolean，默认false，初始是否移除）。派发可冒泡并穿过 Shadow DOM 的 CustomEvent，member-change 表示切换成员，detail 为 { name, removed }。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "name",
+      "string",
+      "Ella M.",
+      "成员姓名"
+    ],
+    [
+      "src",
+      "string",
+      "",
+      "可选头像图片地址，加载失败时显示内置头像"
+    ],
+    [
+      "removed",
+      "boolean",
+      "false",
+      "初始是否移除"
+    ]
+  ],
+  "events": [
+    [
+      "member-change",
+      "切换成员，detail 为 { name, removed }"
+    ]
+  ],
+  "example": "<motion-avatar-chip name=\"Ella M.\"></motion-avatar-chip>"
+}

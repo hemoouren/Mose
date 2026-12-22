@@ -1,0 +1,38 @@
+{
+  "title": "Orbit Cards",
+  "zh": "环绕卡片",
+  "desc": "微缩卡片沿椭圆轨道环绕标题，点击后用圆形遮罩揭开玻璃星。",
+  "hint": "拖动卡片旋转，点击中央切换星形插画",
+  "prompt": "创建 Shadow DOM 原生组件 motion-orbit-cards。以 4:3 从中心湖蓝向边缘矢车菊蓝过渡的圆角面板承载居中的白色与荧光黄双行常规字重标题，边缘露出十四张错峰弹入的微缩卡片，包括人像照片、任务、状态与音乐。按椭圆轨道旋转，局部裁切并添加小幅随机倾斜。支持鼠标或触控拖动、释放惯性、键盘左右键。点击面板时让卡片向四周飞散，通过圆形扩展遮罩显出带环形刻度的蓝色四角玻璃星，再点还原。支持 heading、accent、speed 属性，隐藏或离开视口时停止渲染，尊重减少动态效果设置。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "heading",
+      "string",
+      "UI in",
+      "标题第一行，建议使用短词"
+    ],
+    [
+      "accent",
+      "string",
+      "motion.",
+      "标题第二行"
+    ],
+    [
+      "speed",
+      "number",
+      "-12",
+      "每秒旋转角度，范围 -60 到 60，0 表示停止自动旋转"
+    ]
+  ],
+  "events": [
+    [
+      "orbit-turn",
+      "拖动释放或按下方向键时，detail.angle 是当时的角度"
+    ],
+    [
+      "reveal-change",
+      "detail.revealed 为 true 时显示玻璃星"
+    ]
+  ],
+  "example": "<motion-orbit-cards heading=\"UI in\" accent=\"motion.\" speed=\"-12\"></motion-orbit-cards>"
+}

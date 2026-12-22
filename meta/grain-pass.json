@@ -1,0 +1,31 @@
+{
+  "title": "Grain Pass",
+  "zh": "颗粒入场券",
+  "group": "卡片与媒体",
+  "origin": "Skecher UI",
+  "icon": "Ticket",
+  "desc": "向右撕下现场演出的摄影票根，露出检票章。",
+  "hint": "拖动票根或按回车检票，再点一次复原。",
+  "prompt": "开发一个可直接使用的原生 Web Component <motion-grain-pass>。开放式 Shadow DOM 封装，宽度自适应，使用 Inter Tight 字体，保留系统无衬线回退。使用 294px 宽的演出入场证。单色舞台人像照片上方叠加大号白字，搭配麦黄色票面、座位信息与细小连续纸纹。底部白纸票根带条码和箭头。拖动时纸张同时平移、抬起和旋转，褶皱明暗随指尖移动。松手按距离与速度决定回弹还是撕下，跨过阈值时票根飞出并落下检票印章，允许复原。支持键盘、指针和触控，遵循减少动态偏好。活动名称通过 title 属性设置，默认为 ORBIT 26。座位号通过 seat 属性设置，默认为 A · 08。触发冒泡且可穿过 Shadow DOM 的 admit-change 事件，detail.used 为检票状态，detail.seat 为座位号。字间距统一为 0。",
+  "props": [
+    [
+      "title",
+      "string",
+      "ORBIT 26",
+      "活动名称"
+    ],
+    [
+      "seat",
+      "string",
+      "A · 08",
+      "座位号"
+    ]
+  ],
+  "events": [
+    [
+      "admit-change",
+      "detail.used 为检票状态，detail.seat 为座位号"
+    ]
+  ],
+  "example": "<motion-grain-pass title=\"ORBIT 26\" seat=\"A · 08\"></motion-grain-pass>"
+}

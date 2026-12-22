@@ -1,0 +1,38 @@
+{
+  "title": "Ask AI",
+  "zh": "星芒 AI 按钮",
+  "desc": "轻触黑色胶囊，白色星芒旋转，完成后对勾和文字依次浮现。",
+  "hint": "点击按钮，体验等待和完成反馈。",
+  "prompt": "设计一个约 152×56px、全圆角 的 Ask AI 按钮。纯炭黑底，无外投影，17px 常规字重的白色文字。双星微微闪动，鼠标移入时星芒向上旋转。点击按压后收起文字、显示旋转星芒和三颗跳动圆点，锁定重复触发。计时结束切换白色线性对勾和向上渐显的完成文案，短暂停留后复原。只做本地状态演示，保留供宿主接入 AI 的事件。卸载时清理定时器。 用原生 JavaScript 实现独立组件 <motion-ai-button>，样式封装在开放的 Shadow DOM。无需第三方依赖。兼容鼠标、触屏和键盘，为键盘焦点提供高对比度轮廓。用户设置 prefers-reduced-motion 时跳过动画。支持动态属性label（string，默认Ask AI，默认文案）、done（string，默认Done，完成文案）、duration（number，默认1400，模拟等待时间，单位为毫秒，范围 200 至 30000）。派发可冒泡并穿过 Shadow DOM 的 CustomEvent，ai-request 表示按钮受触发，detail 为 { label }，ai-complete 表示本地等待动画结束，detail 为 { duration }，不代表模型已返回。 图标采用 Kubai Icons 的细线风格。如复用其 SVG 路径请保留所附 MIT 许可。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Ask AI",
+      "默认文案"
+    ],
+    [
+      "done",
+      "string",
+      "Done",
+      "完成文案"
+    ],
+    [
+      "duration",
+      "number",
+      "1400",
+      "模拟等待时间，单位为毫秒，范围 200 至 30000"
+    ]
+  ],
+  "events": [
+    [
+      "ai-request",
+      "按钮受触发，detail 为 { label }"
+    ],
+    [
+      "ai-complete",
+      "本地等待动画结束，detail 为 { duration }，不代表模型已返回"
+    ]
+  ],
+  "example": "<motion-ai-button label=\"Ask AI\" duration=\"1400\"></motion-ai-button>"
+}

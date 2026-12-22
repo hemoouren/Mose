@@ -1,0 +1,31 @@
+{
+  "title": "Time Roller",
+  "zh": "时间滚轮",
+  "group": "工具与面板",
+  "origin": "BeUI",
+  "icon": "Clock3",
+  "desc": "两个独立滚轮按整格吸附，小时和分钟可循环切换。",
+  "hint": "拖动数字、滚轮滚动，或聚焦后按上下键",
+  "prompt": "开发独立的原生 Web Component <motion-time-roller>，使用 Shadow DOM 隔离样式。浅灰白色表盘中央设置浅石灰色选择带，数字切换时按滚动方向减速归位。上下两行小字随距离渐淡，中心为大号读数。时分分列，按 24 小时制和 5 分钟步长循环。响应穿越阈值的拖动，提供 spinbutton 语义。两个独立滚轮按整格吸附，小时和分钟可循环切换。拖动数字、滚轮滚动，或聚焦后按上下键。界面文案用系统无衬线字体，常规字重 400，标题字重 500，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将hour、minute作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 time-change 事件，detail.time 为 HH:MM。字间距统一为 0。",
+  "props": [
+    [
+      "hour",
+      "number",
+      "9",
+      "小时 0 到 23"
+    ],
+    [
+      "minute",
+      "number",
+      "30",
+      "分钟，向下取整到 5 的倍数"
+    ]
+  ],
+  "events": [
+    [
+      "time-change",
+      "detail.time 为 HH:MM"
+    ]
+  ],
+  "example": "<motion-time-roller hour=\"9\" minute=\"30\"></motion-time-roller>"
+}

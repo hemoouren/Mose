@@ -1,0 +1,31 @@
+{
+  "title": "Iris Lock",
+  "zh": "浮标密码框",
+  "group": "按钮与控件",
+  "origin": "EasyUI",
+  "icon": "Eye",
+  "desc": "聚焦时标签移到边框上，输入后保留，再次清空并离开时归位。",
+  "hint": "点击输入框，输入示例文字，使用眼睛图标切换显隐。",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 实现可独立引入的 <motion-iris-lock>。白色单行密码输入框，64px 高，18px 圆角，内部浅灰标签。聚焦或有值时标签在 300ms 内上浮至顶边，缩到 80%，标签背景完全透明，使用 fieldset 与不可见的 legend 在边框上留出随文字宽度变化的缺口，点击时没有外框，键盘导航时额外显示焦点提示。点击眼睛平滑眨眼切换输入类型，保留文本选择和光标。开始输入才在底部淡入八段长度刻度和字符数，按 target 字符数点亮。只派发可见性事件，禁止将输入内容暴露在自定义事件中。界面字距固定为 0，布局间距使用 2px 网格，支持触摸、键盘和减少动态效果模式。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Password",
+      "输入标签"
+    ],
+    [
+      "target",
+      "number",
+      "12",
+      "达到满格的字符数"
+    ]
+  ],
+  "events": [
+    [
+      "visibility-change",
+      "detail.visible 为当前是否明文展示"
+    ]
+  ],
+  "example": "<motion-iris-lock label=\"Password\" target=\"12\"></motion-iris-lock>"
+}

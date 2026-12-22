@@ -1,0 +1,194 @@
+(() => {
+  const tag = 'motion-mineral-vein';
+  if (customElements.get(tag)) return;
+  const { sin, cos, PI, sqrt, floor, max, min, hypot } = Math;
+  const TAU = 2 * PI, clamp = n => max(0,min(1,n));
+
+  class MineralVein extends HTMLElement {
+    static observedAttributes = ['playing','speed'];
+    constructor() {
+      super();
+      const tree = this.attachShadow({mode:'open'});
+      // Focus stays on the control during drag. Only keyboard navigation needs a ring.
+      const keyboard = () => this.removeAttribute('data-mk-pointer');
+      this.addEventListener('pointerdown', () => {
+        this.setAttribute('data-mk-pointer', '');
+      }, true);
+      this.addEventListener('keydown', event => {
+        if (/^(Tab|Arrow|Home|End|Page)/.test(event.key)) keyboard();
+      }, true);
+      this.addEventListener('blur', keyboard);
+      tree.innerHTML = `
+        <style>
+        :host{-webkit-tap-highlight-color:transparent}
+        :host([data-mk-pointer]) :is(:focus,:focus-within){outline:none!important}
+          :host{display:block;width:var(--motion-width,min(620px,100%));max-width:100%}
+          :host([hidden]){display:none}
+          .surface{
+            box-sizing:border-box;display:block;position:relative;overflow:hidden;isolation:isolate;cursor:crosshair;
+            touch-action:none;user-select:none;background:transparent;color:inherit;border:0;padding:0;
+            border-radius:var(--motion-radius,22px);margin:0;width:100%;aspect-ratio:8/5;
+            outline-offset:4px;-webkit-tap-highlight-color:transparent
+          }
+          canvas{display:block;width:100%;height:100%}
+          .surface:focus-visible{outline:2px solid #3869b8}
+          .surface:active{cursor:grabbing}
+        </style>
+        <div class="surface" tabindex="0" role="group" aria-label="Mineral Vein，移动指针扭曲矿石年轮">
+          <canvas aria-hidden="true"></canvas>
+        </div>
+      `;
+      const btn = this.btn = tree.querySelector('.surface');
+      this.canvas = tree.querySelector('canvas');
+      this.g = this.canvas.getContext('2d',{alpha:false});
+      this.memo = {};
+      this.x = this.tx = 0.29;
+      this.y = this.ty = 0.83;
+      this.time = 0;
+      this.motion = matchMedia('(prefers-reduced-motion: reduce)');
+      this.frame = now => this.update(now);
+      this.visibility = () => this.request();
+      this.access = () => {
+        this.playing = !this.motion.matches && this.getAttribute('playing')!=='false';
+        this.request();
+      };
+      const point = e => {
+        const r = btn.getBoundingClientRect();
+        this.aim((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+      };
+      btn.onpointerdown = e => {
+        if (!e.isPrimary || e.button !== 0) return;
+        this.drag = {x:e.clientX,y:e.clientY};
+        this.moved = false;
+        btn.setPointerCapture(e.pointerId);
+        point(e);
+      };
+      btn.onpointermove = e => {
+        if (!e.isPrimary || (!this.drag && e.pointerType!=='mouse')) return;
+        if (this.drag && hypot(this.drag.x-e.clientX,this.drag.y-e.clientY)>5) this.moved=true;
+        point(e);
+      };
+      btn.onlostpointercapture = () => {this.drag=null};
+      btn.onkeydown = e => {
+        const direction = {ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+        if (!direction) return;
+        e.preventDefault();
+        this.aim(this.tx+.055*direction[0],this.ty+.055*direction[1]);
+      };
+    }
+    connectedCallback() {
+      this.observer = new IntersectionObserver(entries=>{
+        this.visible = entries[entries.length-1].isIntersecting;
+        this.request();
+      });
+      this.observer.observe(this);
+      this.resize = new ResizeObserver(()=>this.request());
+      this.resize.observe(this);
+      this.motion.addEventListener('change',this.access);
+      document.addEventListener('visibilitychange',this.visibility);
+      this.visible = true;
+      this.access();
+    }
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.resize?.disconnect();
+      this.motion.removeEventListener('change',this.access);
+      document.removeEventListener('visibilitychange',this.visibility);
+      cancelAnimationFrame(this.raf);
+      this.raf = this.last = 0;
+      this.drag = null;
+    }
+    attributeChangedCallback(name) {
+      if (name==='playing') {this.access();if(this.isConnected)this.emit('play-change',{playing:this.playing})}
+      else this.request();
+    }
+    emit(type,detail) {this.dispatchEvent(new CustomEvent(type,{detail,bubbles:true,composed:true}))}
+    aim(x,y) {
+      this.tx = clamp(x); this.ty = clamp(y);
+      this.request();
+      this.emit('focus-change',{x:this.tx,y:this.ty});
+    }
+    request() {
+      if (!this.isConnected || !this.visible || document.hidden) {
+        cancelAnimationFrame(this.raf);
+        this.last=this.raf=0;
+        return;
+      }
+      if (!this.raf) this.raf=requestAnimationFrame(this.frame);
+    }
+    // The only active clock. Static scenes request a frame only when the input changes.
+    update(now) {
+      this.raf = 0;
+      const delta = min(.09,max(0,(now-this.last)*.001));
+      if (this.last && delta < .039) {
+        this.raf=requestAnimationFrame(this.frame);
+        return;
+      }
+      const speed = min(3,max(.1,Number(this.getAttribute('speed'))||1));
+      if(this.playing && this.last) this.time += speed*delta;
+      const follow = this.motion.matches ? 1 : clamp(delta*12 + .12);
+      this.x += follow*(this.tx-this.x);
+      this.y += follow*(this.ty-this.y);
+      const canvas=this.canvas;
+      const width = max(200,min(900,Math.round(canvas.clientWidth*(window.devicePixelRatio||1))));
+      if (canvas.width!==width) {
+        canvas.width=width;
+        canvas.height=Math.round(width*5/8);
+      }
+      this.g.save();
+      this.g.setTransform(canvas.width/720,0,0,canvas.height/450,0,0);
+      this.paint(this.g,this.time,this.x,this.y,this.memo);
+      this.g.restore();
+      this.last = now;
+      if (this.playing || hypot(this.x-this.tx,this.y-this.ty)>.001) this.raf=requestAnimationFrame(this.frame);
+      else this.last = 0;
+    }
+    // Design space is 720 × 450. Time is in seconds, pointer coordinates range from 0 to 1.
+    paint(g,t,x,y,memo) {
+
+      const buffer=(w,h)=>{const el=document.createElement("canvas");el.width=w;el.height=h;return el.getContext("2d")};
+      const hash=k=>{const f=sin(k*171.391+12.8)*43876.348;return f-Math.floor(f)};
+      // Cache film grain so the texture stays stable as the scene moves.
+      const noise = alpha => {
+        if (!memo.noise) {
+          const q = buffer(480,300);
+          const pixels = q.createImageData(480,300);
+          const d = pixels.data;
+          for (let i=0; i<d.length; i+=4) {
+            d[i] = d[i+1] = d[i+2] = hash(i)*255;
+            d[i+3] = 255;
+          }
+          q.putImageData(pixels,0,0);
+          memo.noise = q.canvas;
+        }
+        g.save();
+        g.imageSmoothingEnabled = false;
+        g.globalAlpha = alpha;
+        g.drawImage(memo.noise,0,0,720,450);
+        g.restore();
+      };
+      const w=360,h=225
+      if(!memo.map){
+        memo.map=buffer(w,h)
+        memo.pic=memo.map.createImageData(w,h)
+        const grad=buffer(1024,1),p=grad.createLinearGradient(0,0,1024,0)
+        const colors=['#062328','#193c38','#00917d','#8dc8ad','#193534','#121e25','#e9b570','#513733','#0c494a','#207272','#0b4238','#062328']
+        colors.forEach((c,i)=>p.addColorStop(i/(colors.length-1),c))
+        grad.fillStyle=p
+        grad.fillRect(0,0,1024,1)
+        memo.ramp=new Uint32Array(grad.getImageData(0,0,1024,1).data.buffer)
+      }
+      const out=new Uint32Array(memo.pic.data.buffer),clock=t*.28
+      for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+        const u=(i-x*w)*.017,v=(j-y*h)*.026
+        const bend=sin(u*1.25+clock)+.6*cos(v*2.2-.7*clock)+.08*sin(7*u-3*v)
+        const layer=sqrt(u*u+v*v)+.68*bend+.19*cos(2*v+bend*2)+.06*sin(u*6+bend)
+        out[j*w+i]=memo.ramp[floor(1024*(layer-floor(layer)))]
+      }
+      memo.map.putImageData(memo.pic,0,0)
+      g.drawImage(memo.map.canvas,0,0,720,450)
+      noise(.09)
+    }
+  }
+  customElements.define(tag,MineralVein);
+})();

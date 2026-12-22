@@ -1,0 +1,25 @@
+{
+  "title": "Recipe Scale",
+  "zh": "配方换算",
+  "desc": "调整柠檬意面的份数，自动换算克数并记录已备食材。",
+  "hint": "点加减号换算 1 至 6 份，点食材标记备齐。",
+  "prompt": "编写独立的原生 Web Component <motion-recipe-scale>，使用开放 Shadow DOM，最大宽度 360px。暖色自然光下的柠檬意面近摄作横幅，白卡下面仅保留一道菜名、一枚人数调节器和四行食材。每人意面、柠檬、黄油、帕玛森奶酪分别用 90、25、12、18 克。份量使用等宽数字，递增与递减时沿相反方向移动 5px，逐行错开 23ms。点选食材，圆形选择框变为亮黄色，勾号轻弹，文字上划过删除线。 使用 Inter Tight，保留系统字体回退。支持触屏、鼠标、键盘和窄屏，减少动态偏好下跳过位移动画。支持动态属性 servings，默认值 3。交互时派发可冒泡、可穿过 Shadow DOM 的 recipe-change 事件，detail 为 { servings, grams, ready }。字间距统一为 0。",
+  "props": [
+    [
+      "servings",
+      "number",
+      "3",
+      "初始份数 1–6"
+    ]
+  ],
+  "events": [
+    [
+      "recipe-change",
+      "detail 为 { servings, grams, ready }"
+    ]
+  ],
+  "example": "<motion-recipe-scale servings=\"3\"></motion-recipe-scale>",
+  "group": "卡片与媒体",
+  "origin": "PinUI",
+  "icon": "ChefHat"
+}

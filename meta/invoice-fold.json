@@ -1,0 +1,25 @@
+{
+  "title": "Invoice Fold",
+  "zh": "折叠收据",
+  "desc": "展开小票核对消费明细，切换小费比例自动合计。",
+  "hint": "点击小票标题展开，再选小费比例。",
+  "prompt": "白底的咖啡店小票，底边用重复圆形蒙版模拟锯齿，所有文字和币种数字用 #333333 等宽字体。小费标签下留 10px，与小计和合计之间各留 16px。账单明细以网格行高动画开合，切换小费后总额向上滑入。展开小票核对消费明细，切换小费比例自动合计。点击小票标题展开，再选小费比例。以原生 JavaScript 创建独立的 <motion-invoice-fold> 自定义元素，开放 Shadow DOM 封装样式，无第三方依赖，默认宽 335px 并响应窄容器。支持指针、触摸和键盘操作，尊重 prefers-reduced-motion。可配置属性为 shop（string，默认 Daybreak Coffee，店铺名称），运行时属性更新后重绘。派发可冒泡、可穿过 Shadow DOM 的 invoice-change 自定义事件，detail 为 { expanded, tipPercent, total }。 数字采用等宽数字特性，只对变化位做轻量错峰滚入，连点时采用最后一次输入，减少动效时直接更新。字间距统一为 0。",
+  "props": [
+    [
+      "shop",
+      "string",
+      "Daybreak Coffee",
+      "店铺名称"
+    ]
+  ],
+  "events": [
+    [
+      "invoice-change",
+      "detail 为 { expanded, tipPercent, total }"
+    ]
+  ],
+  "example": "<motion-invoice-fold shop=\"Daybreak Coffee\"></motion-invoice-fold>",
+  "group": "卡片与媒体",
+  "origin": "PinUI",
+  "icon": "Receipt"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Status Badges",
+  "zh": "动态状态标签",
+  "desc": "七种工作流状态依次弹入，选中的标签轻轻抬起。",
+  "hint": "点击标签切换状态，也可以用左右方向键。",
+  "prompt": "用 2、3、2 的居中排列展示七个状态标签。橙黄 Pending、青灰 Submitted、琥珀 In review、灰蓝 In progress、绿 Success、珊瑚红 Failed 和灰 Expired 对应警示三角、纸飞机、对话框、旋转虚线环、对勾、叉号、时钟。每项用独立 SVG 线性图标和同色系浅色底，胶囊全圆角，文字 16px，字重 430，按 36ms 间隔从中心缩放回弹入场。单选后用内描边和微抬升突出当前值，方向键循环切换。窄屏自动换行。 用原生 JavaScript 实现独立 Web Component <motion-status-badges>，样式封装在开放的 Shadow DOM 内，无需第三方依赖。支持键盘、触屏和鼠标，兼容 prefers-reduced-motion，窄屏自动适配。可配置属性为 value（string，默认 progress，初始值可选 pending、submitted、review、progress、success、failed、expired）。交互时派发可冒泡并穿过 Shadow DOM 的 CustomEvent，status-change 表示切换状态，detail 为 { value, label }。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "value",
+      "string",
+      "progress",
+      "初始值可选 pending、submitted、review、progress、success、failed、expired"
+    ]
+  ],
+  "events": [
+    [
+      "status-change",
+      "切换状态，detail 为 { value, label }"
+    ]
+  ],
+  "example": "<motion-status-badges value=\"progress\"></motion-status-badges>"
+}

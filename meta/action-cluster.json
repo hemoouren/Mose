@@ -1,0 +1,22 @@
+{
+  "title": "Action Cluster",
+  "zh": "快捷操作组",
+  "desc": "九个控件从中心依次弹开，筛选、点赞和切换对齐都能直接操作。",
+  "hint": "点按不同控件，或点击复位重播入场",
+  "prompt": "使用原生 Web Components 和 Shadow DOM 制作 motion-action-cluster，重现短片中的九宫格。三行布局，间隙 10px，组合内搜索框、对齐器和上传按钮共用 #fbfbfb 浅底。第一行是带多选菜单的 Filter、可删除并还原的 Ella M. 头像、文件选择按钮。第二行放在线状态、黑色胶囊形白色星芒 Ask AI、三段式滑块。末行放爱心数字、虚线旋转环、可展开搜索。中心先出现，其他控件间隔 37 ms 依次弹开。每项都支持独立交互和键盘，保留子控件事件，窄屏下自动换行。AI 状态仅做本地反馈，文件仅返回给宿主。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Ask AI",
+      "中心按钮文案"
+    ]
+  ],
+  "events": [
+    [
+      "state-toggle",
+      "detail.done 为进度是否完成。其余八个子控件的事件也会向外冒泡。"
+    ]
+  ],
+  "example": "<motion-action-cluster label=\"Ask AI\"></motion-action-cluster>"
+}

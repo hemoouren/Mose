@@ -1,0 +1,25 @@
+{
+  "title": "Venue Map",
+  "zh": "展览导览",
+  "desc": "在微缩美术馆上滑动，挑选下一场展览。",
+  "hint": "点击建筑，或拖动切换展区。",
+  "prompt": "开发一个可直接使用的原生 Web Component <motion-venue-map>。开放式 Shadow DOM 封装，宽度自适应，使用 Inter Tight 字体，保留系统无衬线回退。370px 宽的当代艺术展览导览卡。以灰白背景、深灰字和精细地面点网衬托四个立体展厅。用 SVG 的仿射变换投影屋顶、天窗、窗格和门廊，03 展厅始终绘制在 04 展厅前方。选中区域升高并换成炭黑色，编号圆点同步上移。滑动或点按时，底部的摄影缩略图、展览名称与参观时间跟随切换。内嵌摄影素材分别为 cover.webp、alpine.webp、coast.webp 和 mono.webp。支持键盘、指针和触控，遵循减少动态偏好。场馆名通过 venue 属性设置，默认为 Gallery East。触发冒泡且可穿过 Shadow DOM 的 room-select 事件，detail 为 { venue, room, exhibit, minutes }。选中展厅使用深色屋顶与白色编号标识。字间距统一为 0。",
+  "props": [
+    [
+      "venue",
+      "string",
+      "Gallery East",
+      "场馆名"
+    ]
+  ],
+  "events": [
+    [
+      "room-select",
+      "detail 为 { venue, room, exhibit, minutes }"
+    ]
+  ],
+  "example": "<motion-venue-map venue=\"Gallery East\"></motion-venue-map>",
+  "group": "卡片与媒体",
+  "origin": "Cue Design",
+  "icon": "MapPinned"
+}

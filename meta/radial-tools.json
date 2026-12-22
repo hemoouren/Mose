@@ -1,0 +1,25 @@
+{
+  "title": "Radial Tools",
+  "zh": "扇形快捷菜单",
+  "group": "动效与交互",
+  "origin": "EasyUI",
+  "icon": "Orbit",
+  "desc": "五枚操作按钮从中心展开，选择后回到原点。",
+  "hint": "按下加号，在扇形菜单中选择工具",
+  "prompt": "开发独立的原生 Web Component <motion-radial-tools>，使用 Shadow DOM 隔离样式。中心使用炭黑圆形按钮，选中后短暂展示该工具图标，展开时旋转为叉号。五个白色小按钮沿半圆错时弹出，只展示图标，通过无障碍名称标记工具，收起后禁用隐藏选项。支持 Esc 收起及自动归焦。五枚操作按钮从中心展开，选择后回到原点。按下加号，在扇形菜单中选择工具。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将expanded作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 tool-select 事件，detail.tool 为选中工具名称。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "expanded",
+      "string",
+      "true",
+      "初始是否展开"
+    ]
+  ],
+  "events": [
+    [
+      "tool-select",
+      "detail.tool 为选中工具名称"
+    ]
+  ],
+  "example": "<motion-radial-tools expanded=\"true\"></motion-radial-tools>"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Mail Lanes",
+  "zh": "滑动收件箱",
+  "group": "工具与面板",
+  "origin": "Skecher UI",
+  "icon": "MailOpen",
+  "desc": "横向滑动一封邮件，露出已读和星标操作。",
+  "hint": "向左拖动邮件，或点按标题展开操作区",
+  "prompt": "开发独立的原生 Web Component <motion-mail-lanes>，使用 Shadow DOM 隔离样式。圆角白底收件箱，三行邮件使用色彩克制的摄影头像。左移只露出当前一行背后的两个彩色按钮。未读数和星标跟随状态即时更新。滑动经过阈值才吸附，触屏保留纵向滚动。横向滑动一封邮件，露出已读和星标操作。向左拖动邮件，或点按标题展开操作区。界面文案用系统无衬线字体，常规字重 400，标题字重 500，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将folder作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 mail-update 事件，detail.index、detail.read 与 detail.starred 表示行号、已读及星标状态。字间距统一为 0。",
+  "props": [
+    [
+      "folder",
+      "string",
+      "Inbox",
+      "收件箱名称"
+    ]
+  ],
+  "events": [
+    [
+      "mail-update",
+      "detail.index、detail.read 与 detail.starred 表示行号、已读及星标状态"
+    ]
+  ],
+  "example": "<motion-mail-lanes folder=\"Inbox\"></motion-mail-lanes>"
+}

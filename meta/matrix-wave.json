@@ -1,0 +1,35 @@
+{
+  "title": "Matrix Wave",
+  "zh": "声场矩阵",
+  "desc": "光点阵列被一束移动的波峰依次抬起。",
+  "hint": "拖动定位波源并调整扩散角度",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 制作 <motion-matrix-wave>。以亮紫色深空为底，构造有纵深的高密度点阵平面。根据点距指针波源的半径与时间相位生成涟漪。用青柠、青绿和近黑的分层色阶表示高度，近处粒子更大更亮，投影时纵向压缩以形成俯视透视。在 720 × 450 的设计坐标内绘制，按容器等比例缩放，自适应高像素密度屏。拖动定位波源并调整扩散角度。支持方向键微调。切出视口或隐藏页面时暂停帧循环，卸载时清理，减少动态效果模式下默认静止。不使用外部网络资源。展示区无额外播放按钮，点击只调整画面焦点。宿主可通过 playing 属性控制动画。",
+  "props": [
+    [
+      "speed",
+      "number",
+      "1",
+      "自动动画的速度倍数，范围 0.1 到 3"
+    ],
+    [
+      "playing",
+      "boolean",
+      "true",
+      "初始是否播放，设为 false 后仍可用指针调整"
+    ]
+  ],
+  "events": [
+    [
+      "focus-change",
+      "拖动或按方向键时，detail.x 和 detail.y 为归一化坐标，范围 0 到 1"
+    ],
+    [
+      "play-change",
+      "宿主修改 playing 时，detail.playing 表示当前动画开关状态"
+    ]
+  ],
+  "example": "<motion-matrix-wave speed=\"1\"></motion-matrix-wave>",
+  "origin": "Horizon X",
+  "group": "动效与交互",
+  "icon": "AudioLines"
+}

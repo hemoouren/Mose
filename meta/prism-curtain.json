@@ -1,0 +1,35 @@
+{
+  "title": "Prism Curtain",
+  "zh": "棱镜帷幕",
+  "desc": "柔光沿着指针游移，透过竖向玻璃形成散射光带。",
+  "hint": "移动指针或用方向键调整光源。",
+  "prompt": "用原生 JavaScript 和开放式 Shadow DOM 实现可独立引入的 <motion-prism-curtain>。创建 720×450 的长虹玻璃场景。在半分辨率离屏层绘制椭圆白光，以 13px 高斯模糊扩散，再分 30 条窄槽采样折射，叠加半透明的柔光和细颗粒。光束平滑跟随指针，槽面边缘保持清晰。支持 playing、speed、键盘调整焦点和隐藏停帧。界面字距固定为 0，布局间距使用 2px 网格，支持触摸、键盘和减少动态效果模式。组件卸载时释放观察器与动画帧。",
+  "props": [
+    [
+      "speed",
+      "number",
+      "1",
+      "自动动画的速度倍数，范围 0.1 到 3"
+    ],
+    [
+      "playing",
+      "boolean",
+      "true",
+      "初始是否播放，设为 false 后仍可用指针调整"
+    ]
+  ],
+  "events": [
+    [
+      "focus-change",
+      "拖动或按方向键时，detail.x 和 detail.y 为归一化坐标，范围 0 到 1"
+    ],
+    [
+      "play-change",
+      "宿主修改 playing 时，detail.playing 表示当前动画开关状态"
+    ]
+  ],
+  "example": "<motion-prism-curtain speed=\"1\"></motion-prism-curtain>",
+  "origin": "Grainient",
+  "group": "视觉背景",
+  "icon": "Columns3"
+}

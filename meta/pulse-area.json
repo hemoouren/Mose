@@ -1,0 +1,31 @@
+{
+  "title": "Pulse Area",
+  "zh": "流量折线",
+  "group": "工具与面板",
+  "origin": "EasyUI",
+  "icon": "ChartArea",
+  "desc": "沿曲线查看每小时流量，时间和读数随采样位置同步变化。",
+  "hint": "拖动图表或使用方向键定位时段",
+  "prompt": "开发独立的原生 Web Component <motion-pulse-area>，使用 Shadow DOM 隔离样式。用暖白卡片、炭墨色数字和鲜绿色细线，曲线下方轻柔渐隐。指示点带透明光环，切换采样值时数字按增减方向短距离淡入。每个采样点之间以三次贝塞尔平滑连接，横轴标时间。叠加透明范围控件，同步光标、竖线、顶部大号读数与时间。沿曲线查看每小时流量，时间和读数随采样位置同步变化。拖动图表或使用方向键定位时段。界面文案用系统无衬线字体，常规字重 400，标题字重 500，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将label、values作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 sample-change 事件，detail.index 和 detail.value 分别为采样位置和读数。字间距统一为 0。",
+  "props": [
+    [
+      "label",
+      "string",
+      "Hourly visits",
+      "指标名"
+    ],
+    [
+      "values",
+      "string",
+      "24,18,31,25,43,39,56,50,73,60,64,45,58",
+      "逗号分隔的非负数字"
+    ]
+  ],
+  "events": [
+    [
+      "sample-change",
+      "detail.index 和 detail.value 分别为采样位置和读数"
+    ]
+  ],
+  "example": "<motion-pulse-area label=\"Hourly visits\" values=\"24,18,31,25,43,39,56,50,73,60,64,45,58\"></motion-pulse-area>"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Magnetic Point",
+  "zh": "磁吸标记",
+  "group": "动效与交互",
+  "origin": "BeUI",
+  "icon": "Magnet",
+  "desc": "指针带动金属旋钮，周围刻线随之转向。",
+  "hint": "拖动后松手固定，点按释放，方向键可微调。",
+  "prompt": "编写独立的原生 Web Component <motion-magnetic-point>，用开放式 Shadow DOM 封装。白色面板中央是一颗珊瑚橙釉面磁吸按钮，周围用细密同心刻纹和微弱的内缘反光刻画透明包边。用 SVG 绘制每隔 12px 一根的磁力线，根据每个采样点到按钮的实际方向、距离实时更新刻线角度、长度和颜色，靠近圆心时变暖，边缘渐隐。按帧间隔分步积分带阻尼的弹簧，拖动时增强阻尼、收紧跟手距离。未固定时离开面板弹回中心。单击或拖后松手固定，磁铁图案转成对勾，再点释放。方向键调整位置，空格和回车固定。停止运动后不再请求帧。界面使用 Inter Tight 字体和系统中文回退，支持窄容器、键盘、触控，尊重减少动态效果偏好。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "radius",
+      "number",
+      "60",
+      "最大位移像素"
+    ]
+  ],
+  "events": [
+    [
+      "point-pin",
+      "detail.pinned 是固定状态，detail.x 与 detail.y 为像素偏移"
+    ]
+  ],
+  "example": "<motion-magnetic-point radius=\"60\"></motion-magnetic-point>"
+}

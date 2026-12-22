@@ -1,0 +1,25 @@
+{
+  "title": "Comet Rating",
+  "zh": "星尾评分",
+  "group": "按钮与控件",
+  "origin": "BeUI",
+  "icon": "Star",
+  "desc": "滑过星星预览分值，选中时金色星轨逐个点亮。",
+  "hint": "移过或点按星星，也能用左右键调整评分",
+  "prompt": "开发独立的原生 Web Component <motion-comet-rating>，使用 Shadow DOM 隔离样式。暖白色面板内排列五个带描边的星星。鼠标预览离开后恢复已选择的值。提交时星星按序弹跳，短评标签根据分值改变。用 aria-pressed 区分最终选择与预览。滑过星星预览分值，选中时亮黄色星轨逐个点亮。移过或点按星星，也能用左右键调整评分。界面文案用系统无衬线字体，常规字重约 430，标题约 480，动态数字等宽。使用细描边图标、浅边框与克制的阴影。支持窄屏、键盘和触控，遵循 prefers-reduced-motion 设置。将rating作为可调属性，交互时发送可冒泡并穿过 Shadow DOM 的 rating-change 事件，detail.rating 是用户提交的星级。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "rating",
+      "number",
+      "4",
+      "默认星级，0 到 5"
+    ]
+  ],
+  "events": [
+    [
+      "rating-change",
+      "detail.rating 是用户提交的星级"
+    ]
+  ],
+  "example": "<motion-comet-rating rating=\"4\"></motion-comet-rating>"
+}

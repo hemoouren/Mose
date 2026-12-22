@@ -1,0 +1,25 @@
+{
+  "title": "Split Bill",
+  "zh": "多人分账",
+  "desc": "横向拖动人像，实时计算每人的账单。",
+  "hint": "左右拖动或点加减调整人数",
+  "prompt": "用原生 Web Component 编写 <motion-split-bill>，样式封装在开放式 Shadow DOM。338px 白色圆角卡片，顶部仅保留账单名称和总额。六张真实摄影风格的人像沿浅弧形重叠排列，默认三人，调整人数时保留每张图，按中心对称展开，新增成员从缩小和透明状态弹入。支持左右拖动人像、键盘方向键和底部的加减按钮，范围 2 至 6，超出范围禁用按钮。人均金额使用中等字重 Inter Tight，仅变化的数字错开 9ms 向相应方向滚入。精确到分，不能整除时显示需要多付 1 美分的人数。总额使用 amount 数字属性，单位美元，范围 0–9999，默认 128.4，派发冒泡且可穿过影子根的 split-change 事件，detail 含 people、share、remainderCents。适配窄屏与减少动态模式。 所有文字字间距保持 0。",
+  "props": [
+    [
+      "amount",
+      "number",
+      "128.4",
+      "账单总额（美元，0–9999）"
+    ]
+  ],
+  "events": [
+    [
+      "split-change",
+      "detail 为 { people, share, remainderCents }"
+    ]
+  ],
+  "example": "<motion-split-bill amount=\"128.4\"></motion-split-bill>",
+  "group": "按钮与控件",
+  "origin": "PinUI",
+  "icon": "Users"
+}
