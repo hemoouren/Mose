@@ -114,3 +114,18 @@ widget.setAttribute("checked", "1");
 widget.addEventListener("task-change", e => console.log(e.detail.index));
 document.querySelector("#preview").replaceChildren(widget);
 ```
+
+## 在线体验
+
+- 已发布站点 https://mose-lol.hemouren666.chatgpt.site
+- 项目域名 https://mose.lol （正在完成 DNS 解析验收）
+- GitHub Actions 会构建并验证全部 102 个组件，生成静态站点下载包。
+
+## 添加组件
+
+1. 在 `src/` 新增独立的自定义元素实现。
+2. 在 `meta/` 添加名称、示例、属性、事件和 AI 提示词。
+3. 在 `thumbs/` 添加预览图，运行构建和校验。
+4. 如需加入设计图板，更新 `boards/manifest.json`。
+
+页面、接口文档和下载包由同一份组件元数据生成。每个组件提供原生 JS、React 适配器、独立示例与 AI 提示词。
