@@ -46,9 +46,7 @@ Mose helps you build visually distinctive web experiences.
 
 ## Showcase
 
-<!-- Replace the following line with your GitHub-hosted video URL -->
-
-YOUR_GITHUB_VIDEO_URL
+https://github.com/user-attachments/assets/b6e5a7fb-0fff-4655-ad42-e4e544cc15c3
 
 [Explore all components →](https://mose.lol)
 
