@@ -1,12 +1,6 @@
 # Mose
 
-102 个可以直接试用、修改和下载的 Web Components。每个组件都提供原生 JavaScript、React / TypeScript 适配器、独立示例、接口文档和中文 AI 提示词。
-
-GitHub 源码检出后先运行 `node build.cjs --site-only`，即可生成 `docs/index.html`。GitHub Actions 也会构建可下载的静态站点。
-
-**离线预览**　打开仓库里的 `docs/index.html`。如果下载的是完整交付包，打开顶层 `index.html`。静态版保留所有组件和下载功能，收藏与喜欢保存在当前浏览器。
-
-线上托管版本使用平台账户登录。独立部署的 Node 服务继续提供邮箱及已配置的 Google、短信登录。
+100+由本UI设计师亲自设计的可通过MCP使用的高质量 Web Components。每个组件都提供原生 JavaScript、React / TypeScript 适配器、独立示例、接口文档和中文 AI 提示词。
 
 **快速查找**　按 ⌘ K 或 Ctrl K 搜索。悬浮预览，点击打开详情。右上角的放大按钮可以直接试用并切换相邻组件。设计总览保存在 docs/Motion-Kit-Boards.html，包含 94 项设计图板，图库另有 8 个基础控件。
 
