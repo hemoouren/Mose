@@ -96,7 +96,7 @@ zip.file('deploy/public/'+boardFile,webBoards);
 for(const file of publicFiles)zip.file('deploy/public/'+file,fs.readFileSync(file));
 for(const file of ['server.cjs','server-test.cjs','DEPLOY.md'])zip.file('deploy/'+file,read(file));
 zip.file('启动 Motion Kit.command',read('local.command'),{unixPermissions:0o100755});
-const sourceFiles=['README.md','LICENSE','NOTICES.txt','Logo.svg','.gitignore','package.json','local.command','kubai.json','KUBAI-LICENSE.txt','index.tpl','site.css','site.js','core.js','build.cjs','InterTight.ttf','INTER-OFL.txt','vendor/jszip.min.js','vendor/lucide.json','boards/manifest.json','boards/build-boards.cjs','boards/boards.tpl','server.cjs','server-test.cjs','DEPLOY.md','thumbnails.cjs','test-gallery.cjs',...publicFiles];
+const sourceFiles=[...(require('./vendor/asset-parts.json').flatMap(asset=>asset.parts)),'vendor/asset-parts.json','README.md','LICENSE','NOTICES.txt','Logo.svg','.gitignore','package.json','local.command','kubai.json','KUBAI-LICENSE.txt','index.tpl','site.css','site.js','core.js','build.cjs','InterTight.ttf','INTER-OFL.txt','vendor/jszip.min.js','vendor/lucide.json','boards/manifest.json','boards/build-boards.cjs','boards/boards.tpl','server.cjs','server-test.cjs','DEPLOY.md','thumbnails.cjs','test-gallery.cjs',...publicFiles];
 for(const {slug} of data)sourceFiles.push('src/'+slug+'.js','meta/'+slug+'.json');
 for(const file of sourceFiles)zip.file('source/'+file,fs.readFileSync(file),file==='local.command'?{unixPermissions:0o100755}:{});
 const out=process.env.KIT_DEST||'dist';
