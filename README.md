@@ -1,7 +1,7 @@
 
 <p align="center">
   <a href="https://mose.lol">
-    <img src="./assets/readme/banner.webp" alt="Mose - Interactive Web Components" width="100%" />
+    <img src="./.github/mose-cover.png" alt="Mose - Interactive Web Components" width="100%" />
   </a>
 </p>
 
