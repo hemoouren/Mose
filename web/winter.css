@@ -1,0 +1,5 @@
+* ,*::before,*::after{letter-spacing:0!important}
+#pageVeil{position:fixed;inset:0;pointer-events:none!important;user-select:none;overflow:hidden;z-index:19;contain:strict;top:auto;height:clamp(46px,9dvh,116px);background:linear-gradient(transparent,var(--bg,#fff));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);mask-image:linear-gradient(transparent,#333333 95%)}
+@media(prefers-color-scheme:dark){html:not([data-theme]) #pageVeil{--bg:#333333}}
+body:has(dialog[open]) #pageVeil{opacity:0!important}
+@media print{#pageVeil{display:none}}

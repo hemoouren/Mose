@@ -1,0 +1,285 @@
+.af {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Mose Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.af .af-foot {
+  --bg: #fbfbfb;
+  --ink: #111111;
+  --mute: #78787f;
+  --line: #e5e5e8;
+  --pill: #ececef;
+  --knob: #ffffff;
+  --icon: #6a6a72;
+  position: relative;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--bg);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 28px;
+  padding: 44px 44px 0;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 1s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 1s ease;
+}
+:root[data-theme='dark'] .af .af-foot {
+  --bg: #0e0e10;
+  --ink: #f2f2f4;
+  --mute: #92929b;
+  --line: #242427;
+  --pill: #1d1d21;
+  --knob: #2f2f35;
+  --icon: #c9c9cf;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.af .af-top *,
+.af .af-bot,
+.af .af-bot * {
+  transition:
+    color 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.8s ease,
+    background-color 0.8s ease;
+}
+.af .af-top {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, 1fr);
+  gap: 32px;
+}
+.af .af-brand b {
+  font:
+    600 17px 'Mose Inter',
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.af .af-brand p {
+  margin-top: 10px;
+  font:
+    400 14px/1.55 'Mose Inter',
+    sans-serif;
+  color: var(--mute);
+  max-width: 260px;
+}
+.af .af-col h4 {
+  font:
+    500 13px 'Mose Inter',
+    sans-serif;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.af .af-col a {
+  width: fit-content;
+  display: block;
+  font:
+    400 14px 'Mose Inter',
+    sans-serif;
+  color: var(--mute);
+  margin-bottom: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.af .af-col a:hover,
+.af .af-bot a:hover {
+  color: var(--ink);
+}
+.af .af-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font:
+    400 13px 'Mose Inter',
+    sans-serif;
+  color: var(--mute);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 36px;
+}
+.af .af-r {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.af .af-bot a {
+  color: var(--mute);
+  text-decoration: none;
+  cursor: pointer;
+}
+.af .af-tg {
+  position: relative;
+  width: 58px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--pill);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 0;
+  flex: none;
+}
+:root[data-theme='dark'] .af .af-tg {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.af .af-knob {
+  will-change: transform;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--knob);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.3, 0.5, 1),
+    background-color 0.8s ease;
+}
+:root[data-theme='dark'] .af .af-knob {
+  transform: translateX(26px);
+}
+.af .af-knob svg {
+  grid-area: 1 / 1;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--icon);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    opacity 0.35s ease,
+    transform 0.55s cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+.af .af-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+:root[data-theme='dark'] .af .af-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+:root[data-theme='dark'] .af .af-moon {
+  opacity: 1;
+  transform: none;
+}
+.af .af-tg:hover .af-knob {
+  filter: brightness(1.03);
+}
+.af .af-tg:focus-visible {
+  outline: 2px solid #3d50e8;
+  outline-offset: 2px;
+}
+.af .af-mark {
+  position: relative;
+  margin: 6px -44px 0;
+}
+.af .af-mark canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.32;
+  touch-action: pan-y;
+}
+.af .af-pb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  pointer-events: none;
+}
+.af .af-pb div {
+  position: absolute;
+  inset: 0;
+}
+.af .af-pb div:nth-child(1) {
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  mask: linear-gradient(transparent 0%, #000 25%, #000 50%, transparent 75%);
+  -webkit-mask: linear-gradient(transparent 0%, #000 25%, #000 50%, transparent 75%);
+}
+.af .af-pb div:nth-child(2) {
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  mask: linear-gradient(transparent 25%, #000 50%, #000 75%, transparent 100%);
+  -webkit-mask: linear-gradient(transparent 25%, #000 50%, #000 75%, transparent 100%);
+}
+.af .af-pb div:nth-child(3) {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  mask: linear-gradient(transparent 50%, #000 75%);
+  -webkit-mask: linear-gradient(transparent 50%, #000 75%);
+}
+.af .af-pb div:nth-child(4) {
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  mask: linear-gradient(transparent 70%, #000 100%);
+  -webkit-mask: linear-gradient(transparent 70%, #000 100%);
+}
+@media (max-width: 760px) {
+  .af .af-foot {
+    padding: 28px 22px 0;
+    border-radius: 22px;
+  }
+  .af .af-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+  }
+  .af .af-brand {
+    grid-column: 1 / -1;
+  }
+  .af .af-bot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .af .af-r {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .af .af-mark {
+    margin: 6px -22px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .af .af-knob,
+  .af .af-knob svg {
+    transition: none;
+  }
+}
+.af {
+  line-height: normal;
+  padding: clamp(24px, 5vw, 76px) clamp(12px, 3.5vw, 90px) clamp(12px, 2.5vw, 38px);
+  text-align: left;
+}
+.af :is(h4, p) {
+  margin: 0;
+}
+.af .af-bot a,
+.af .af-col a {
+  line-height: 1.5;
+}
+.af .af-tg {
+  cursor: pointer;
+}
+.af :is(.af-top, .af-bot) a:hover {
+  transition: color 0.22s;
+}
+@media (max-width: 900px) {
+  .af .af-top {
+    gap: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .af *,
+  .af .af-foot,
+  .af .af-top *,
+  .af .af-bot * {
+    transition: none !important;
+  }
+}
+
+/* Align the footer with the header shell. */
+.af { padding-inline: clamp(16px, 1.55vw, 36px); }
+.af .af-foot { width: 100%; max-width: none; }

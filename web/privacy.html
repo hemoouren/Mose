@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隐私政策 · Mose</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.85 system-ui,sans-serif}body{margin:auto;max-width:640px;padding:44px 24px 80px;color:light-dark(#1b1c1e,#f6f6f7);background:light-dark(#fff,#17181a)}a{color:inherit;text-underline-offset:4px}header a{font-size:24px;text-decoration:none;font-weight:650;letter-spacing:-1px}h1{margin:48px 0 0;font-size:32px}h2{font-size:19px;margin:32px 0 4px}p{margin:6px 0;color:light-dark(#51535a,#c0c1c6)}small{color:light-dark(#676870,#aaa)}
+</style><link rel="icon" type="image/png" href="/*MOSE_LOGO*/"></head>
+<body><header style="display:flex;align-items:center;justify-content:space-between"><a href="/" style="display:inline-flex;gap:4px;align-items:center"><img class="moseLogo" width="46" height="46" alt="" draggable="false" src="/*MOSE_LOGO*/">Mose</a><div class="language"></div></header>
+<main><h1>隐私政策</h1>
+<article lang="zh-CN"><small>更新于 2026 年 12 月 24 日</small>
+<p>无需登录即可浏览和体验 Mose 的交互组件，或通过 MCP 和 AI 提示词使用组件。</p>
+<h2>使用 Google 登录</h2>
+<p>打开登录窗口时，Mose 会加载 Google 提供的登录按钮。选择登录后，Google 会向本站提供包含账号标识、邮箱和基本个人资料（如姓名、头像）的身份凭据。Mose 只用它验证身份、维持登录并在账户窗口展示邮箱。本站不会收到你的 Google 密码，也不会申请读取邮件、网盘或通讯录。</p>
+<h2>保存和清除数据</h2>
+<p>本站在浏览器中使用有效期为 10 分钟的临时 Cookie 验证登录请求。登录后，身份凭据保存在受保护的 Cookie 中，最长保留 1 小时。点击“我的账户”中的“退出登录”可提前清除。Mose 的登录功能不另建个人资料数据库。</p>
+<p>喜欢、收藏、语言和主题偏好保存在当前浏览器中，同一设备上的使用者可能看到这些记录。退出登录不会删除它们。你可以逐项取消标记，或通过浏览器清除本站数据。</p>
+<h2>组件请求</h2><p>提交请求后，Mose 将你的描述、使用场景和联系邮箱通过 <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a> 转发给站点维护者，仅用于评估建议和回复。请勿提交密码、密钥或其他敏感信息。可联系下方邮箱申请删除。</p><h2>服务提供方与联系</h2>
+<p>Google 提供身份验证，本站通过 Cloudflare 托管，相关服务会处理实现登录和页面访问所需的请求。Mose 不出售 Google 用户数据，也不将其用于广告。你可以查看 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私政策</a>，或在 <a href="https://myaccount.google.com/connections">Google 账号</a>中管理授权。</p>
+<p>如有隐私或数据处理问题，请联系 <a href="mailto:haonanhe866@gmail.com">haonanhe866@gmail.com</a>。</p></article>
+<article lang="en" hidden><small>Updated December 24, 2026</small>
+<p>You can browse and try Mose’s interactive components or use them through MCP and AI prompts without signing in.</p>
+<h2>Sign in with Google</h2>
+<p>When you open the sign-in dialog, Mose loads a sign-in button provided by Google. If you sign in, Google provides the site with a credential containing your account ID, email and basic profile information such as your name and picture. Mose uses it only to verify your identity, keep you signed in and display your email in the account dialog. The site does not receive your Google password or request access to your email messages, Drive or contacts.</p>
+<h2>Storing and clearing data</h2>
+<p>The site uses a temporary browser cookie valid for 10 minutes to verify sign-in requests. After sign-in, your credential is stored in a protected cookie for up to 1 hour. You can clear it sooner by selecting “Sign out” in “Account”. Mose does not maintain a separate profile database for sign-in.</p>
+<p>Likes, saved items, language and theme preferences are stored in this browser. Other people using the same device may see them. Signing out does not delete them. You can remove individual marks or clear site data through your browser.</p>
+<h2>Component requests</h2>
+<p>When you submit a request, Mose forwards your description, use case and contact email to the site maintainer through <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a> solely to evaluate and respond to your suggestion. Please leave out passwords, keys and other sensitive information. You can request deletion at the email address below.</p>
+<h2>Service providers and contact</h2>
+<p>Google provides authentication and Cloudflare hosts the site. These services process requests needed for sign-in and page access. Mose does not sell Google user data or use it for advertising. You can read the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> or manage permissions in your <a href="https://myaccount.google.com/connections">Google Account</a>.</p>
+<p>For questions about privacy or data processing, contact <a href="mailto:haonanhe866@gmail.com">haonanhe866@gmail.com</a>.</p></article></main>
+<script>
+moseI18n.bind()
+function showPolicy(){
+  for(const article of document.querySelectorAll('article')) article.hidden=article.lang!==document.documentElement.lang
+}
+showPolicy()
+addEventListener('mose:language',showPolicy)
+</script></body></html>

@@ -1,0 +1,97 @@
+.language {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  background: var(--card, color-mix(in srgb, currentColor 7%, transparent));
+  border: 1px solid var(--ui-line, #8883);
+  color: var(--fg, inherit);
+  border-radius: 100px;
+  padding: 3px;
+  gap: 1px;
+  pointer-events: auto;
+}
+.language button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: 550 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.language button:hover { background: #8882 }
+.language button[aria-pressed=true] {
+  background: var(--bg, Canvas);
+  color: var(--fg, CanvasText);
+  box-shadow: 0 1px 4px #0002, 0 0 0 1px #8882;
+  font-weight: 700;
+}
+.language button:focus-visible { outline: 2px solid #5186dd; outline-offset: 1px }
+#viewer .st-head { gap: 8px }
+#viewer .language { background: var(--tools); color: var(--text) }
+#viewer .language button { min-width: 31px; height: 28px; font-size: 12px }
+#mast .globalSearch { min-width: 0 }
+#mast .requestLink .short { display: none }
+#requestPage output { white-space: nowrap }
+#requestPage header { flex-wrap: wrap }
+#requestPage #steps { margin-left: auto }
+:lang(en) #welcome h1 { font-size: clamp(32px, 4.1vw, 56px) }
+:lang(en) #welcome .hero-content { max-width: min(850px, 90%) }
+:lang(en) #gallery .fresh { width: auto; padding-inline: 8px }
+:lang(en) #viewer #panel article h3::first-letter { text-transform: uppercase }
+#mast .utilities { display: contents }
+@media (min-width: 1531px) {
+  #mast .socialLinks { margin-left: auto }
+  #mast .account { margin-left: 0 }
+}
+@media (max-width: 1530px) {
+  #mast .wrap { gap: clamp(10px, 1.5vw, 20px); flex-wrap: nowrap }
+  #mast .globalSearch { position: static; transform: none; order: 0; flex: 1; width: auto; max-width: 360px; margin-inline: auto }
+  #mast .shortcuts, #mast .account { margin: 0 }
+  #mast .account { gap: 8px }
+}
+@media (max-width: 920px) {
+  #mast .wrap { height: auto; padding-block: 12px; flex-wrap: wrap; gap: 10px }
+  #mast .globalSearch { order: 3; flex: 0 0 100%; max-width: none }
+  #mast .language { margin-right: auto }
+}
+@media (max-width: 780px) {
+  #mast .wrap { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px 6px }
+  #mast .account { display: contents }
+  #mast .utilities { grid-area: 2/1/3/-1; display: flex; align-items: center; gap: 6px; min-width: 0 }
+  #mast .globalSearch { order: 0; flex: 1; padding-inline: 10px; gap: 6px; height: 36px }
+  #mast .globalSearch svg { flex: none }
+  #mast .login, #mast .requestLink { height: 36px; font-size: 13px; padding-inline: 12px }
+  html:lang(en) #mast .requestLink .short { display: inline }
+  html:lang(en) #mast .requestLink .long { display: none }
+  #mast .ico { width: 34px; height: 34px }
+  #mast .language button { min-width: 31px }
+  #viewer .language button { height: 26px }
+  :lang(en) #welcome h1 { font-size: clamp(30px, 7.6vw, 41px) }
+}
+@media (max-width: 410px) {
+  #mast .wrap { padding-inline: 12px; gap: 9px 4px }
+  #mast .utilities { gap: 3px }
+  #mast .login, #mast .requestLink { font-size: 12px; padding-inline: 9px }
+  #mast .globalSearch { font-size: 12px }
+  #mast .language button { min-width: 29px }
+  #mast .brand { font-size: 19px }
+  .heroActions button { padding-inline: 15px }
+}
+@media (max-width: 355px) {
+  #mast .login, #mast .requestLink { padding-inline: 7px }
+  #mast .globalSearch svg { display: none }
+  #mast .language button { min-width: 27px }
+  #mast .brand { font-size: 17px }
+  #steps i { width: 20px }
+}
+.bar [data-label] p { min-width: 0 }
+.cards [data-label] p:nth-child(2) { overflow: hidden; text-overflow: ellipsis }
+@media (max-width: 420px) {
+  .bar .return { font-size: 0; gap: 4px }
+  .bar .language button { min-width: 28px }
+}

@@ -1,0 +1,31 @@
+// Mose · Ink Pool · Lucide (ISC), Simple Icons (CC0), Lobe Icons (MIT) where used
+(()=>{
+ const tag='motion-ink-pool';
+ if(customElements.get(tag))return;
+ customElements.define(tag,class extends HTMLElement {
+ disconnectedCallback(){this.dispose?.()}
+ connectedCallback(){
+ this.dispose?.();
+ const root=this.shadowRoot||this.attachShadow({mode:'open'});
+ root.innerHTML="<style>:host{width:min(100%,490px)}:host{display:block;container-type:inline-size;color:#191a1e;color-scheme:light;font:500 15px/1.32 'Inter Tight',system-ui,sans-serif;letter-spacing:-.01em;--ease:cubic-bezier(.18,.78,.21,1);--pop:cubic-bezier(.18,1.37,.31,1);-webkit-tap-highlight-color:transparent}\n*,:before,:after{box-sizing:border-box}\n[hidden]{display:none!important}\nbutton,a,input{cursor:pointer;font:inherit;color:inherit;touch-action:manipulation}\nbutton,a{border:0;padding:0;background:none;transition:scale .28s var(--pop),background .24s;text-decoration:none}\nbutton:active{scale:.94}button:focus-visible,a:focus-visible{outline:2px solid #77b0ff;outline-offset:3px}\nbutton>*{pointer-events:none}img,svg{display:block;pointer-events:none;user-select:none}img{width:100%;height:100%;object-fit:cover}svg{width:1.3em;height:1.3em}\nmain{position:relative;display:grid;place-items:center;user-select:none;isolation:isolate}\n.row,.key,nav{display:flex;align-items:center;justify-content:center;gap:2.2cqw}\n.key,nav button{display:inline-flex;align-items:center;justify-content:center;gap:.45em;padding:.72em 1.1em;background:linear-gradient(#fff,#efefef);color:#24252a;border-radius:99px;box-shadow:0 2px 3px #12132321,0 0 0 1px #0a103011,inset 0 1px 1px white,inset 0 -2px 2px #0001}\n.card{border-radius:5cqw;box-shadow:0 14px 24px -14px #1e253535,0 2px 5px #1617290a,inset 0 0 0 1px #69718424;background:white;overflow:hidden}\nsmall{font-size:.8em;opacity:.62}\nh2,p{margin:0}h2{font-weight:550;line-height:1.1;letter-spacing:-.04em}\n@keyframes reveal{from{opacity:0;filter:blur(6px);transform:translateY(9px) scale(.95)}}\n@keyframes spin{to{rotate:360deg}}\n@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}main{height:65cqw;border-radius:5cqw;overflow:hidden;background:#141418;color:white}canvas,.fill{position:absolute;inset:0;width:100%;height:100%}main>nav{position:absolute;bottom:5cqw}nav button{font-size:3.3cqw;font-weight:550}.orb{display:grid;place-items:center;position:relative;width:31cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 60% 40%,#323235,#060608 70%);box-shadow:inset -3px 0 4px var(--rim,#fff),0 0 4cqw var(--glow,#ffffff24);overflow:hidden;transition:transform .6s var(--pop),box-shadow .48s}\n.orb:before{content:\"\";position:absolute;inset:-5%;animation:spin 4.6s linear infinite;background:conic-gradient(from 24deg,transparent 20%,var(--rim,white),transparent 65%);filter:blur(2px)}\n.orb:after{content:\"\";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(ellipse at 30% 63%,#070708 22%,#19191acc 68%,#fff3);filter:blur(2px);transition:inset .5s}\n.orb.ai{--rim:#3ca5ff;--glow:#eb339644}.ai:before{background:conic-gradient(#4b6bff,#c937ff,#ee2488,#fe7b2a,#0fe4a5,#4b6bff)}main{background:#070709;gap:4cqw;align-content:center}.row{gap:10cqw}output{font-size:3.8cqw;opacity:.82}main[data-step=\"1\"] .orb:first-child{--glow:#fff7;transform:scale(1.12)}main[data-step=\"2\"] .ai:after{inset:1%;background:#111}main[data-step=\"2\"] .ai:before{animation-duration:1.25s}main[data-step=\"3\"] .ai:after{inset:14%;animation:voice 1.4s ease-in-out infinite alternate}main[data-step=\"3\"] .ai{transform:scale(1.14);--glow:#6558ed}main[data-step=\"3\"] .ai:before{animation-duration:1.6s}@keyframes voice{from{border-radius:31% 61% 45% 56%;scale:.82;rotate:-35deg}to{border-radius:67% 31% 45% 65%;scale:1.14;rotate:180deg}}</style><main class=\"surface\"><div class=\"row\"><button class=\"orb\" aria-label=\"You\"></button><button class=\"orb ai\" aria-label=\"AI\"></button></div><output>Idle</output></main>";
+ const $=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s)),main=$('main');
+ const defaults={};
+ const attr=k=>this.getAttribute(k)??defaults[k],clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),wrap=(x,n)=>(x%n+n)%n;
+ const emit=value=>this.dispatchEvent(new CustomEvent('change',{detail:{value},bubbles:true,composed:true}));
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,clean=[],timers=new Set();
+ this.dispose=()=>{clean.forEach(fn=>fn());timers.forEach(clearTimeout)};
+ const later=(fn,t)=>{const key=setTimeout(()=>{timers.delete(key);fn()},t);timers.add(key);return key};
+ const anim=(el,frames,ms=480,easing='cubic-bezier(.18,.84,.22,1)')=>el.animate(frames,{duration:reduced?1:ms,easing});
+ const pos=(e,el=main)=>{const r=el.getBoundingClientRect();return [clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height)]};
+ function loop(fn){let raf=0,active=false,prev=0;const tick=t=>{if(!active)return;const dt=Math.min(34,t-prev);prev=t;fn(reduced?0:t/1000,dt/16.67);raf=requestAnimationFrame(tick)};
+ const watcher=new IntersectionObserver(([v])=>{active=v.isIntersecting;cancelAnimationFrame(raf);if(active)raf=requestAnimationFrame(tick)});watcher.observe(main);
+ clean.push(()=>{active=false;watcher.disconnect();cancelAnimationFrame(raf)})}
+ function drag(el,start,move,end){let p;
+ el.style.touchAction='none';
+ el.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;p=e;el.setPointerCapture(e.pointerId);start?.(e)};
+ el.onpointermove=e=>{if(p?.pointerId===e.pointerId)move(e.clientX-p.clientX,e.clientY-p.clientY,e)};
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(p?.pointerId!==e.pointerId)return;let old=p;p=null;end(e.clientX-old.clientX,e.clientY-old.clientY,e)}}
+ let i=0;all('button').forEach(b=>b.onclick=()=>{i=(i+1)%4;main.dataset.step=i;$('output').textContent=['Idle','Listening','Thinking','Speaking'][i];emit(i)})
+ }
+ });
+})();

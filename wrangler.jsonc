@@ -1,0 +1,43 @@
+{
+  "name": "mose-gallery",
+  "main": "dist/cloudflare/worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{"pattern": "mose.lol/*", "zone_name": "mose.lol"}],
+  "assets": {
+    "directory": "dist/cloudflare/public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "ratelimits": [
+    {
+      "name": "REQUEST_LIMIT",
+      "namespace_id": "10529",
+      "simple": {
+        "limit": 4,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "PUBLIC_ORIGIN": "https://mose-gallery.haonanhe866.workers.dev"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REACTIONS",
+        "class_name": "Reactions"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Reactions"
+      ]
+    }
+  ]
+}

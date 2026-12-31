@@ -13,3 +13,10 @@ private/
 *.zip
 playwright-report/
 test-results/
+
+node_modules/
+.env*
+dist/
+.wrangler/
+.dev.vars*
+.openai/

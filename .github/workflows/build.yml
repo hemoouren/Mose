@@ -10,10 +10,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node build.cjs --site-only
-      - run: node test-gallery.cjs
-      - run: node server-test.cjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Mose-static-website
-          path: docs/
+      - run: npm install --ignore-scripts
+      - run: node build.mjs
+      - run: node --test auth.test.mjs reactions.test.mjs

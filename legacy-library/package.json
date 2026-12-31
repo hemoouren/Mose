@@ -1,0 +1,23 @@
+{
+  "name": "mose",
+  "version": "3.6.0",
+  "private": true,
+  "description": "A gallery of standalone interactive Web Components with React adapters, code and prompts.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs --site-only",
+    "packkit": "node build.cjs",
+    "start": "node build.cjs --site-only && node server.cjs",
+    "previews": "node build.cjs --site-only && node thumbnails.cjs && node build.cjs --site-only",
+    "test": "node build.cjs --site-only && node test-gallery.cjs && node server-test.cjs",
+    "test:browser": "node build.cjs --site-only && node test-gallery.cjs --browser",
+    "build:hosted": "node build.cjs --site-only && node hosting/build.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  }
+}

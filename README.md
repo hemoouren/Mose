@@ -35,6 +35,16 @@
 
 ---
 
+## Live site source
+
+The files at the repository root build and deploy [mose.lol](https://mose.lol) on Cloudflare Workers. Previous library packaging files are kept in `legacy-library/`.
+
+```bash
+npm install --ignore-scripts
+node build.mjs
+npx wrangler deploy
+```
+
 ## What is Mose?
 
 Mose is an open-source collection of thoughtfully designed web
